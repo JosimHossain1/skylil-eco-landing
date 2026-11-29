@@ -80,13 +80,15 @@ export function Features({ content }: FeaturesProps) {
             return (
               <li
                 key={item.title}
-                className="rounded-xl border border-[#e9e3d6] bg-[#fdfcf7] p-4 shadow-[0_1px_2px_rgba(20,40,20,0.04)]"
+                className="group rounded-2xl border border-[#e4ddcb] bg-white p-4 shadow-[0_2px_10px_rgba(18,45,29,0.07)] transition-all duration-200 hover:-translate-y-1 hover:border-[#c9dfa7] hover:shadow-[0_16px_32px_-16px_rgba(18,45,29,0.35)]"
               >
-                <Icon className="h-6 w-6 text-grove" strokeWidth={1.7} />
-                <h3 className="mt-2.5 text-[17px] font-bold leading-snug text-forest">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#eef7dd] text-grove ring-1 ring-[#dcebc3] transition-colors group-hover:bg-lime">
+                  <Icon className="h-5 w-5" strokeWidth={1.8} />
+                </span>
+                <h3 className="mt-3 text-[16px] font-bold leading-snug text-forest">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-[13.5px] leading-5 text-zinc-600">
+                <p className="mt-1.5 text-[13px] leading-5 text-zinc-600">
                   {item.description}
                 </p>
               </li>
