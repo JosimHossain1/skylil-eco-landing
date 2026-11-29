@@ -32,7 +32,7 @@ export default function Home() {
   });
 
   return (
-    <main id="main-content" className="flex flex-1 flex-col bg-cream">
+    <main id="main-content" className="flex flex-1 flex-col">
       <Hero
         badge={heroContent.badge}
         title={heroContent.title}

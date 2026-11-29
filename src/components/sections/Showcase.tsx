@@ -23,12 +23,6 @@ export function Showcase({ content }: ShowcaseProps) {
       id="product"
       aria-labelledby="showcase-title"
       className="relative isolate overflow-hidden bg-[#012213] lg:aspect-[1920/819] lg:min-h-[600px]"
-      style={{
-        WebkitMaskImage:
-          "linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%)",
-        maskImage:
-          "linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%)",
-      }}
     >
       <Image
         src="/images/showcase-bg.webp"

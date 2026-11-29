@@ -45,10 +45,6 @@ export function Steps({ content }: StepsProps) {
         <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/80 to-cream/25 lg:via-cream/55 lg:to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-cream/40 to-transparent" />
       </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-16 bg-gradient-to-b from-cream to-transparent"
-      />
 
       <Container className="relative">
         <div className="max-w-[860px]">

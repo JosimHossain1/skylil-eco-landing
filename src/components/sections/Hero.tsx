@@ -102,11 +102,6 @@ export function Hero({
         </>
       )}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-14 bg-gradient-to-b from-transparent to-cream"
-      />
-
       <Container className="relative flex min-h-[600px] flex-col justify-center py-14 sm:min-h-[660px] lg:h-[calc(100svh-265px)] lg:min-h-[540px] lg:py-0">
         <div className="max-w-[920px] lg:pl-[10px]">
           {badge && (
