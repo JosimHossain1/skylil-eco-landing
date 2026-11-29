@@ -41,12 +41,12 @@ export function Features({ content }: FeaturesProps) {
       className="relative isolate flex items-center overflow-hidden bg-cream py-16 lg:py-20"
     >
       <Image
-        src="/images/features-bg.jpg"
+        src="/images/features-bg.webp"
         alt=""
         aria-hidden="true"
         fill
         sizes="100vw"
-        className="-z-20 object-cover object-left"
+        className="-z-20 object-cover object-center"
       />
 
       <Container className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] xl:gap-12">
