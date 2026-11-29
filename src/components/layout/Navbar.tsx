@@ -1,11 +1,11 @@
 import { ArrowRightIcon } from "@/components/icons";
+import { FixedHeader } from "@/components/layout/FixedHeader";
 import { Logo } from "@/components/layout/Logo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 export type NavbarProps = {
   className?: string;
@@ -13,12 +13,12 @@ export type NavbarProps = {
 
 /**
  * Site header matching the design: forest-green bar, leaf lockup, primary
- * navigation, and the two header CTAs. Server component; only the mobile
- * toggle ships client-side JS.
+ * navigation, and the two header CTAs. The bar is fixed and turns glassy on
+ * scroll; only the mobile toggle ships extra client JS.
  */
 export function Navbar({ className }: NavbarProps) {
   return (
-    <header className={cn("sticky top-0 z-50 w-full bg-forest", className)}>
+    <FixedHeader className={className}>
       <Container className="relative flex h-[86px] items-center justify-between gap-6">
         <Logo />
 
@@ -48,6 +48,6 @@ export function Navbar({ className }: NavbarProps) {
 
         <MobileMenu links={siteConfig.nav} cta={siteConfig.getStarted} />
       </Container>
-    </header>
+    </FixedHeader>
   );
 }
