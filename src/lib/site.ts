@@ -22,4 +22,39 @@ export const siteConfig = {
   ] satisfies NavLink[],
   requestDemo: { label: "Request a Demo", href: "#demo" },
   getStarted: { label: "Get Started", href: "#get-started" },
+  footer: {
+    description:
+      "A complete resort management and online booking solution for resorts, hotels and vacation stays in Bangladesh.",
+    columns: [
+      {
+        title: "Product",
+        links: [
+          { label: "Features", href: "#features" },
+          { label: "Pricing", href: "#pricing" },
+          { label: "Demo", href: "#demo" },
+          { label: "Integrations", href: "#" },
+        ],
+      },
+      {
+        title: "Company",
+        links: [
+          { label: "About Us", href: "#" },
+          { label: "Contact Us", href: "#" },
+          { label: "Support", href: "#" },
+          { label: "Privacy Policy", href: "#" },
+        ],
+      },
+      {
+        title: "Resources",
+        links: [
+          { label: "Documentation", href: "#" },
+          { label: "FAQs", href: "#" },
+          { label: "Blog", href: "#" },
+          { label: "Terms of Service", href: "#" },
+        ],
+      },
+    ],
+    copyright: "© 2026 Skylil Eco. All rights reserved.",
+    madeIn: "Made in Bangladesh",
+  },
 } as const;

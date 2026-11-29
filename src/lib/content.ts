@@ -188,6 +188,26 @@ export const bangladeshSection = {
   ] satisfies BangladeshFeature[],
 } as const;
 
+export type CtaFeature = {
+  icon: "calendar" | "headset" | "growth";
+  label: string;
+};
+
+export const finalCta = {
+  badge: "Ready to Grow Your Resort?",
+  title: "Digitize Your Resort Operations",
+  accent: "& Get More Direct Bookings",
+  description:
+    "Join Bangladeshi resorts and hotels who are already managing their bookings, operations and guests smarter with Skylil Eco.",
+  primaryAction: { label: "Request a Demo", href: "https://eco.skylil.com/" },
+  secondaryAction: { label: "Watch How It Works", href: "#how-it-works" },
+  features: [
+    { icon: "calendar", label: "Quick Setup" },
+    { icon: "headset", label: "Dedicated Support" },
+    { icon: "growth", label: "Built for Growth" },
+  ] satisfies CtaFeature[],
+} as const;
+
 export const trustedContent = {
   titleLines: ["Trusted by", "Leading Resorts", "Across Bangladesh"],
 } as const;

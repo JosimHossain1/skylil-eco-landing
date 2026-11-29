@@ -1,6 +1,8 @@
 import { featureIcons, partnerIcons } from "@/components/icons";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Bangladesh } from "@/components/sections/Bangladesh";
 import { EasyBooking } from "@/components/sections/EasyBooking";
+import { FinalCta } from "@/components/sections/FinalCta";
 import { Features } from "@/components/sections/Features";
 import { Hero } from "@/components/sections/Hero";
 import { Showcase } from "@/components/sections/Showcase";
@@ -11,6 +13,7 @@ import {
   bangladeshSection,
   bookingSection,
   demoVideo,
+  finalCta,
   featuresSection,
   heroContent,
   heroFeatures,
@@ -36,7 +39,8 @@ export default function Home() {
   });
 
   return (
-    <main id="main-content" className="flex flex-1 flex-col">
+    <>
+      <main id="main-content" className="flex flex-1 flex-col">
       <Hero
         badge={heroContent.badge}
         title={heroContent.title}
@@ -61,6 +65,9 @@ export default function Home() {
       <Steps content={stepsSection} />
       <EasyBooking content={bookingSection} />
       <Bangladesh content={bangladeshSection} />
-    </main>
+      <FinalCta content={finalCta} />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
