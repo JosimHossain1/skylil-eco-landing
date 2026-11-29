@@ -23,6 +23,12 @@ export function Showcase({ content }: ShowcaseProps) {
       id="product"
       aria-labelledby="showcase-title"
       className="relative isolate overflow-hidden bg-[#012213] lg:aspect-[1920/819] lg:min-h-[600px]"
+      style={{
+        WebkitMaskImage:
+          "linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%)",
+        maskImage:
+          "linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%)",
+      }}
     >
       <Image
         src="/images/showcase-bg.webp"
@@ -48,7 +54,7 @@ export function Showcase({ content }: ShowcaseProps) {
           </Badge>
           <h2
             id="showcase-title"
-            className="mt-5 text-[34px] font-bold leading-[1.06] tracking-[-0.02em] sm:text-[42px] lg:text-[clamp(28px,2.7vw,46px)]"
+            className="mt-5 text-[34px] font-bold leading-[1.06] tracking-[-0.02em] text-lime sm:text-[42px] lg:text-[clamp(28px,2.7vw,46px)]"
           >
             {content.title}
             <span className="block text-lime">{content.accent}</span>

@@ -48,6 +48,14 @@ export function Features({ content }: FeaturesProps) {
         sizes="100vw"
         className="-z-20 object-cover object-center"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-16 bg-gradient-to-b from-cream to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-20 bg-gradient-to-t from-cream to-transparent"
+      />
 
       <Container className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] xl:gap-12">
         <div className="max-w-[520px]">
