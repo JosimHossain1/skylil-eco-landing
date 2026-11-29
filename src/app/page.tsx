@@ -11,7 +11,8 @@ export default function Home() {
         title="Sustainable choices for a greener tomorrow"
         subtitle="Discover eco-friendly products that reduce waste and protect the planet — without compromising on quality."
         primaryAction={{ label: "Shop now", href: "/products" }}
-        secondaryAction={{ label: "Learn more", href: "/about", variant: "outline" }}
+        secondaryAction={{ label: "Learn more", href: "/about" }}
+        backgroundImage="/images/hero.jpg"
       />
 
       {/* NOTE: placeholder trusted items. Provide real brands and logo paths

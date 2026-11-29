@@ -2,7 +2,12 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "inverse";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const baseStyles =
@@ -20,6 +25,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   outline:
     "border border-zinc-300 bg-transparent hover:bg-emerald-50 dark:border-zinc-700 dark:hover:bg-emerald-950",
   ghost: "hover:bg-emerald-50 dark:hover:bg-emerald-950",
+  inverse: "bg-white text-zinc-900 hover:bg-zinc-100",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
