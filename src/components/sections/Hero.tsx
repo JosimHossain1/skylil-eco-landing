@@ -70,7 +70,10 @@ export function Hero({
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className={cn("relative isolate overflow-hidden bg-forest text-white", className)}
+      className={cn(
+        "relative isolate overflow-hidden bg-forest text-white lg:flex lg:flex-1",
+        className,
+      )}
     >
       {backgroundImage && (
         <>
@@ -96,7 +99,7 @@ export function Hero({
         </>
       )}
 
-      <Container className="relative flex min-h-[600px] flex-col justify-center py-14 sm:min-h-[660px] lg:h-[calc(100svh-86px)] lg:min-h-[700px] lg:py-0">
+      <Container className="relative flex min-h-[600px] flex-col justify-center py-14 sm:min-h-[660px] lg:h-full lg:min-h-0 lg:py-0">
         <div className="max-w-[920px] lg:pl-[10px]">
           {badge && (
             <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-5 py-2 text-[16px] font-medium text-white backdrop-blur-sm">

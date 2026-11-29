@@ -24,7 +24,10 @@ export default function Home() {
   });
 
   return (
-    <main id="main-content" className="flex-1">
+    <main
+      id="main-content"
+      className="flex flex-1 flex-col lg:min-h-[calc(100svh-86px)]"
+    >
       <Hero
         badge={heroContent.badge}
         title={heroContent.title}
