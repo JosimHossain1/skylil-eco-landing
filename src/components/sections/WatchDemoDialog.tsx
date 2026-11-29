@@ -1,7 +1,6 @@
 "use client";
 
-import { XIcon } from "lucide-react";
-import { PlayIcon } from "@/components/icons";
+import { VideoIcon, XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -34,7 +33,7 @@ export function WatchDemoDialog({
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="brandOutline" size="cta" />}>
-        <PlayIcon className="h-5 w-5" />
+        <VideoIcon className="h-5 w-5 text-lime" />
         {label}
       </DialogTrigger>
 
