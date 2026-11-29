@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CloseIcon, MenuIcon } from "@/components/icons";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -14,8 +15,9 @@ export type MobileMenuProps = {
 };
 
 /**
- * Accessible mobile navigation toggle. Client component (uses state) while
- * reusing the server-safe NavLinks/ButtonLink/Container primitives.
+ * Accessible mobile navigation toggle for the forest header. Client component
+ * (uses state) that reuses the server-safe NavLinks/ButtonLink/Container
+ * primitives.
  */
 export function MobileMenu({ links, cta }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
@@ -31,39 +33,27 @@ export function MobileMenu({ links, cta }: MobileMenuProps) {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls={MENU_ID}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-md text-zinc-700 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:text-zinc-200 dark:hover:bg-emerald-950"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-md text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
       >
-        <svg
-          aria-hidden="true"
-          focusable="false"
-          viewBox="0 0 24 24"
-          className="h-6 w-6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.8}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          {open ? (
-            <path d="M18 6 6 18M6 6l12 12" />
-          ) : (
-            <path d="M3 6h18M3 12h18M3 18h18" />
-          )}
-        </svg>
+        {open ? (
+          <CloseIcon className="h-6 w-6" />
+        ) : (
+          <MenuIcon className="h-6 w-6" />
+        )}
       </button>
 
       {open && (
         <nav
           id={MENU_ID}
           aria-label="Mobile"
-          className="absolute inset-x-0 top-full border-b border-zinc-200 bg-white py-4 dark:border-zinc-800 dark:bg-zinc-950"
+          className="absolute inset-x-0 top-full border-b border-white/10 bg-forest py-4"
         >
           <Container className="flex flex-col gap-2">
             <NavLinks
@@ -76,7 +66,7 @@ export function MobileMenu({ links, cta }: MobileMenuProps) {
                 href={cta.href}
                 variant="primary"
                 size="md"
-                className="mt-2"
+                className="mt-2 w-full"
                 onClick={() => setOpen(false)}
               >
                 {cta.label}

@@ -1,6 +1,10 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Badge } from "@/components/ui/Badge";
+import {
+  ArrowRightIcon,
+  BedIcon,
+  PlayIcon,
+} from "@/components/icons";
 import { ButtonLink, type ButtonVariant } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
@@ -9,79 +13,63 @@ export type HeroAction = {
   label: string;
   href: string;
   variant?: ButtonVariant;
+  icon?: "arrow" | "play" | "none";
+};
+
+export type HeroFeature = {
+  icon: ReactNode;
+  /** May contain newlines to control the two-line wrap. */
+  label: string;
 };
 
 export type HeroProps = {
-  /** Small eyebrow label above the heading. */
-  eyebrow?: string;
-  /** Main heading (required). Rendered as the section's <h1>. */
+  badge?: string;
   title: string;
-  /** Supporting copy under the heading. */
+  /** Accent line rendered in lime under the main title. */
+  titleAccent?: string;
   subtitle?: string;
   primaryAction?: HeroAction;
   secondaryAction?: HeroAction;
-  /**
-   * Custom media for the right column (e.g. <Image/>). Used only when
-   * `backgroundImage` is not set.
-   */
-  media?: ReactNode;
-  /**
-   * Full-bleed background image URL (e.g. "/images/hero.jpg"). Renders a dark
-   * gradient overlay for text contrast and switches the hero to a single
-   * readable column with light text.
-   */
+  features?: HeroFeature[];
+  /** Full-bleed background image URL (e.g. "/images/hero.jpg"). */
   backgroundImage?: string;
-  /** Extra classes for the gradient overlay. */
   overlayClassName?: string;
-  /** Extra content rendered below the actions. */
   children?: ReactNode;
   className?: string;
 };
 
-function HeroMediaPlaceholder() {
-  // No generated image: a clearly-marked slot for your own asset later.
-  return (
-    <div
-      aria-hidden="true"
-      className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 text-sm font-medium text-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-500"
-    >
-      Image placeholder
-    </div>
-  );
+const OVERLAY =
+  "linear-gradient(90deg, #012d24 0%, #012d24 40%, rgba(1,45,36,0.92) 56%, rgba(1,45,36,0.4) 76%, rgba(1,45,36,0) 96%)";
+
+function ActionIcon({ icon }: { icon?: HeroAction["icon"] }) {
+  if (icon === "arrow") return <ArrowRightIcon className="h-5 w-5" />;
+  if (icon === "play") return <PlayIcon className="h-5 w-5" />;
+  return null;
 }
 
 /**
- * Hero section. Server component composed of reusable primitives
- * (Container, Badge, ButtonLink). Supports an optional full-bleed background
- * image (optimized by next/image) with a contrast overlay, or a two-column
- * layout with custom media. Accessible: single <h1>, labelled region, real
- * links, decorative background image hidden from assistive tech.
+ * Hero section matching the reference design: full-bleed photo with a forest
+ * gradient scrim, lime badge/headline accent, dual CTAs, and a three-item
+ * feature row. Server component; decorative photo is hidden from AT.
  */
 export function Hero({
-  eyebrow,
+  badge,
   title,
+  titleAccent,
   subtitle,
   primaryAction,
   secondaryAction,
-  media,
+  features,
   backgroundImage,
   overlayClassName,
   children,
   className,
 }: HeroProps) {
-  const hasBackground = Boolean(backgroundImage);
-  const secondaryVariant =
-    secondaryAction?.variant ?? (hasBackground ? "inverse" : "outline");
-
   return (
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className={cn(
-        "relative isolate overflow-hidden",
-        hasBackground ? "bg-zinc-950 text-white" : "bg-white dark:bg-zinc-950",
-        className,
-      )}
+      className={cn("relative isolate overflow-hidden bg-forest text-white", className)}
     >
       {backgroundImage && (
         <>
@@ -97,80 +85,62 @@ export function Hero({
           />
           <div
             aria-hidden="true"
-            className={cn(
-              "absolute inset-0 -z-10 bg-gradient-to-r from-zinc-950/95 via-zinc-950/75 to-zinc-950/20",
-              overlayClassName,
-            )}
+            className={cn("absolute inset-0 -z-10 bg-forest/90 lg:bg-transparent", overlayClassName)}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 hidden lg:block"
+            style={{ backgroundImage: OVERLAY }}
           />
         </>
       )}
 
-      <Container
-        className={cn(
-          "grid items-center gap-10 py-16 sm:py-20 lg:py-28",
-          hasBackground ? "min-h-[32rem] lg:min-h-[36rem]" : "lg:grid-cols-2",
-        )}
-      >
-        <div
-          className={cn(
-            "flex flex-col items-start gap-6",
-            hasBackground && "max-w-2xl",
-          )}
-        >
-          {eyebrow && (
-            <Badge
-              className={
-                hasBackground
-                  ? "border-white/30 bg-white/10 text-white"
-                  : undefined
-              }
-            >
-              {eyebrow}
-            </Badge>
+      <Container className="relative flex min-h-[520px] flex-col justify-center py-14 lg:min-h-[554px] lg:justify-start lg:py-0 lg:pb-8 lg:pt-[54px]">
+        <div className="max-w-[920px] lg:pl-[10px]">
+          {badge && (
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-5 py-2 text-[16px] font-medium text-white backdrop-blur-sm">
+              <BedIcon className="h-5 w-5 shrink-0 text-lime" />
+              {badge}
+            </span>
           )}
 
           <h1
             id="hero-title"
-            className={cn(
-              "text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl",
-              hasBackground
-                ? "text-white"
-                : "text-zinc-900 dark:text-zinc-50",
-            )}
+            className="mt-6 text-[34px] font-bold leading-[1.2] tracking-[-0.01em] text-white sm:text-[42px] lg:text-[52px]"
           >
             {title}
+            {titleAccent && (
+              <span className="block text-lime">{titleAccent}</span>
+            )}
           </h1>
 
           {subtitle && (
-            <p
-              className={cn(
-                "max-w-prose text-lg leading-8",
-                hasBackground
-                  ? "text-zinc-100"
-                  : "text-zinc-600 dark:text-zinc-400",
-              )}
-            >
+            <p className="mt-5 max-w-[690px] text-[18px] leading-[1.55] text-white/90 lg:text-[21px]">
               {subtitle}
             </p>
           )}
 
           {(primaryAction || secondaryAction) && (
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               {primaryAction && (
                 <ButtonLink
                   href={primaryAction.href}
                   variant={primaryAction.variant ?? "primary"}
                   size="lg"
+                  className="h-[52px] px-6 text-[17px]"
                 >
                   {primaryAction.label}
+                  <ActionIcon icon={primaryAction.icon ?? "arrow"} />
                 </ButtonLink>
               )}
               {secondaryAction && (
                 <ButtonLink
                   href={secondaryAction.href}
-                  variant={secondaryVariant}
+                  variant={secondaryAction.variant ?? "outlineLight"}
                   size="lg"
+                  className="h-[52px] px-6 text-[17px]"
                 >
+                  <ActionIcon icon={secondaryAction.icon ?? "play"} />
                   {secondaryAction.label}
                 </ButtonLink>
               )}
@@ -180,8 +150,23 @@ export function Hero({
           {children}
         </div>
 
-        {!hasBackground && (
-          <div className="w-full">{media ?? <HeroMediaPlaceholder />}</div>
+        {features && features.length > 0 && (
+          <ul className="mt-9 flex flex-wrap items-center gap-y-4">
+            {features.map((feature, index) => (
+              <li
+                key={feature.label}
+                className={cn(
+                  "flex items-center gap-3 pr-7",
+                  index > 0 && "border-l border-white/25 pl-7",
+                )}
+              >
+                <span className="shrink-0 text-lime">{feature.icon}</span>
+                <span className="whitespace-pre-line text-[17px] font-medium leading-[1.25] text-white">
+                  {feature.label}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
       </Container>
     </section>

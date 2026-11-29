@@ -2,24 +2,25 @@
 export type NavLink = {
   label: string;
   href: string;
+  /** Show a dropdown chevron (visual affordance). */
+  hasDropdown?: boolean;
 };
 
 /**
- * Site-wide configuration. Keeping content in one typed place makes the
- * reusable components below configurable without editing markup.
- *
- * NOTE: placeholder copy — replace `name`, `description`, and `nav` with your
- * real brand and destinations. `nav` links to routes that still need pages.
+ * Site-wide configuration. Keeps brand copy in one typed place so the
+ * components stay reusable.
  */
 export const siteConfig = {
   name: "Skylil Eco",
+  tagline: "Resort & Hotel Management System",
   description:
-    "Sustainable products and eco-friendly living — placeholder copy, replace with your own.",
+    "A complete resort management and online booking solution built for Bangladeshi resorts, hotels, and vacation stays.",
   nav: [
-    { label: "Home", href: "/" },
-    { label: "Products", href: "/products" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
+    { label: "Features", href: "#features" },
+    { label: "How It Works", href: "#how-it-works" },
+    { label: "Pricing", href: "#pricing" },
+    { label: "Resources", href: "#resources", hasDropdown: true },
   ] satisfies NavLink[],
-  cta: { label: "Get started", href: "/contact" } satisfies NavLink,
+  requestDemo: { label: "Request a Demo", href: "#demo" },
+  getStarted: { label: "Get Started", href: "#get-started" },
 } as const;

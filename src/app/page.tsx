@@ -1,32 +1,42 @@
+import { featureIcons, partnerIcons } from "@/components/icons";
 import { Hero } from "@/components/sections/Hero";
 import { Trusted } from "@/components/sections/Trusted";
+import {
+  heroContent,
+  heroFeatures,
+  partners,
+  trustedContent,
+} from "@/lib/content";
 
 export default function Home() {
+  const features = heroFeatures.map((feature) => {
+    const Icon = featureIcons[feature.icon];
+    return { icon: <Icon className="h-9 w-9" />, label: feature.label };
+  });
+
+  const trustedItems = partners.map((partner) => {
+    const Icon = partnerIcons[partner.icon];
+    return {
+      name: partner.name,
+      subtitle: partner.subtitle,
+      icon: <Icon className="h-11 w-11" />,
+    };
+  });
+
   return (
     <main id="main-content" className="flex-1">
-      {/* NOTE: placeholder copy — replace with your own content. Hero media is
-          a placeholder slot; no image is generated. */}
       <Hero
-        eyebrow="Welcome to Skylil Eco"
-        title="Sustainable choices for a greener tomorrow"
-        subtitle="Discover eco-friendly products that reduce waste and protect the planet — without compromising on quality."
-        primaryAction={{ label: "Shop now", href: "/products" }}
-        secondaryAction={{ label: "Learn more", href: "/about" }}
+        badge={heroContent.badge}
+        title={heroContent.title}
+        titleAccent={heroContent.titleAccent}
+        subtitle={heroContent.subtitle}
+        primaryAction={{ ...heroContent.primaryAction, icon: "arrow" }}
+        secondaryAction={{ ...heroContent.secondaryAction, icon: "play" }}
+        features={features}
         backgroundImage="/images/hero.jpg"
       />
 
-      {/* NOTE: placeholder trusted items. Provide real brands and logo paths
-          (your own assets in /public); no logos are generated or invented. */}
-      <Trusted
-        title="Trusted by"
-        items={[
-          { name: "Partner name" },
-          { name: "Partner name" },
-          { name: "Partner name" },
-          { name: "Partner name" },
-          { name: "Partner name" },
-        ]}
-      />
+      <Trusted titleLines={trustedContent.titleLines} items={trustedItems} />
     </main>
   );
 }

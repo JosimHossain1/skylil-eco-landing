@@ -6,32 +6,33 @@ export type ButtonVariant =
   | "primary"
   | "secondary"
   | "outline"
+  | "outlineLight"
   | "ghost"
   | "inverse";
+
 export type ButtonSize = "sm" | "md" | "lg";
 
 const baseStyles =
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium " +
+  "inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold " +
   "transition-colors focus-visible:outline-none focus-visible:ring-2 " +
-  "focus-visible:ring-emerald-600 focus-visible:ring-offset-2 " +
-  "focus-visible:ring-offset-white dark:focus-visible:ring-offset-black " +
-  "disabled:pointer-events-none disabled:opacity-50";
+  "focus-visible:ring-leaf focus-visible:ring-offset-2 " +
+  "focus-visible:ring-offset-white disabled:pointer-events-none disabled:opacity-50";
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary:
-    "bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400",
-  secondary:
-    "bg-emerald-100 text-emerald-900 hover:bg-emerald-200 dark:bg-emerald-950 dark:text-emerald-100 dark:hover:bg-emerald-900",
+  primary: "bg-lime text-forest hover:bg-[#d3f79a]",
+  secondary: "bg-cream text-deep hover:bg-[#efe9dc]",
   outline:
-    "border border-zinc-300 bg-transparent hover:bg-emerald-50 dark:border-zinc-700 dark:hover:bg-emerald-950",
-  ghost: "hover:bg-emerald-50 dark:hover:bg-emerald-950",
-  inverse: "bg-white text-zinc-900 hover:bg-zinc-100",
+    "border border-line bg-transparent text-deep hover:bg-cream",
+  outlineLight:
+    "border border-white/55 bg-transparent text-white hover:bg-white/10",
+  ghost: "text-deep hover:bg-cream",
+  inverse: "bg-white text-deep hover:bg-zinc-100",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "h-9 px-3 text-sm",
-  md: "h-10 px-4 text-sm",
-  lg: "h-12 px-6 text-base",
+  sm: "h-9 px-4 text-sm",
+  md: "h-11 px-5 text-[15px]",
+  lg: "h-[52px] px-6 text-[17px]",
 };
 
 function buttonClasses(

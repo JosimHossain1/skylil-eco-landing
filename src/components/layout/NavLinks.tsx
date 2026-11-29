@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronDownIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import type { NavLink } from "@/lib/site";
 
@@ -12,11 +13,13 @@ export type NavLinksProps = {
   onNavigate?: () => void;
   /** Layout orientation. */
   orientation?: "horizontal" | "vertical";
+  /** Light = white text for the forest header. */
+  theme?: "light" | "dark";
 };
 
 /**
- * Renders a list of navigation links. Reused by the desktop navbar and the
- * mobile menu to keep link rendering DRY. Uses next/link for client routing.
+ * Renders a list of navigation links. Reused by the desktop navbar and mobile
+ * menu to keep link rendering DRY. Uses next/link for client routing.
  */
 export function NavLinks({
   links,
@@ -24,6 +27,7 @@ export function NavLinks({
   linkClassName,
   onNavigate,
   orientation = "horizontal",
+  theme = "light",
   ...props
 }: NavLinksProps) {
   return (
@@ -43,14 +47,19 @@ export function NavLinks({
             href={link.href}
             onClick={onNavigate}
             className={cn(
-              "rounded-md px-3 py-2 text-sm font-medium text-zinc-700 transition-colors " +
-                "hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-none " +
-                "focus-visible:ring-2 focus-visible:ring-emerald-600 dark:text-zinc-200 " +
-                "dark:hover:bg-emerald-950 dark:hover:text-emerald-200",
+              "inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-[17px] font-medium transition-colors",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
+              theme === "light"
+                ? "text-white/95 hover:text-lime"
+                : "text-zinc-700 hover:text-forest",
+              orientation === "vertical" && "w-full",
               linkClassName,
             )}
           >
             {link.label}
+            {link.hasDropdown && (
+              <ChevronDownIcon className="h-4 w-4 opacity-90" />
+            )}
           </Link>
         </li>
       ))}
