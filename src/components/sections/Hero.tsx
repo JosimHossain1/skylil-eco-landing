@@ -31,6 +31,8 @@ export type HeroProps = {
   subtitle?: string;
   primaryAction?: HeroAction;
   secondaryAction?: HeroAction;
+  /** Custom secondary action (e.g. a dialog trigger) replacing secondaryAction. */
+  secondarySlot?: ReactNode;
   features?: HeroFeature[];
   /** Full-bleed background image URL (e.g. "/images/hero.jpg"). */
   backgroundImage?: string;
@@ -60,6 +62,7 @@ export function Hero({
   subtitle,
   primaryAction,
   secondaryAction,
+  secondarySlot,
   features,
   backgroundImage,
   overlayClassName,
@@ -124,7 +127,7 @@ export function Hero({
             </p>
           )}
 
-          {(primaryAction || secondaryAction) && (
+          {(primaryAction || secondaryAction || secondarySlot) && (
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               {primaryAction && (
                 <ButtonLink
@@ -136,16 +139,17 @@ export function Hero({
                   <ActionIcon icon={primaryAction.icon ?? "arrow"} />
                 </ButtonLink>
               )}
-              {secondaryAction && (
-                <ButtonLink
-                  href={secondaryAction.href}
-                  variant={secondaryAction.variant ?? "brandOutline"}
-                  size="cta"
-                >
-                  <ActionIcon icon={secondaryAction.icon ?? "play"} />
-                  {secondaryAction.label}
-                </ButtonLink>
-              )}
+              {secondarySlot ??
+                (secondaryAction && (
+                  <ButtonLink
+                    href={secondaryAction.href}
+                    variant={secondaryAction.variant ?? "brandOutline"}
+                    size="cta"
+                  >
+                    <ActionIcon icon={secondaryAction.icon ?? "play"} />
+                    {secondaryAction.label}
+                  </ButtonLink>
+                ))}
             </div>
           )}
 

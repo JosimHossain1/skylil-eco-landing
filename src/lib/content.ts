@@ -29,6 +29,15 @@ export const heroFeatures: Feature[] = [
   { icon: "chart", label: "Reports &\nAnalytics" },
 ];
 
+/**
+ * Demo video shown by the "Watch Demo" modal. Replace `src` with your real
+ * product demo file/URL (this is a clearly-placeholder CC0 sample video).
+ */
+export const demoVideo = {
+  src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+  poster: "/images/hero.jpg",
+} as const;
+
 export const trustedContent = {
   titleLines: ["Trusted by", "Leading Resorts", "Across Bangladesh"],
 } as const;

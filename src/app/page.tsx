@@ -1,7 +1,9 @@
 import { featureIcons, partnerIcons } from "@/components/icons";
 import { Hero } from "@/components/sections/Hero";
 import { Trusted } from "@/components/sections/Trusted";
+import { WatchDemoDialog } from "@/components/sections/WatchDemoDialog";
 import {
+  demoVideo,
   heroContent,
   heroFeatures,
   partners,
@@ -34,7 +36,13 @@ export default function Home() {
         titleAccent={heroContent.titleAccent}
         subtitle={heroContent.subtitle}
         primaryAction={{ ...heroContent.primaryAction, icon: "arrow" }}
-        secondaryAction={{ ...heroContent.secondaryAction, icon: "play" }}
+        secondarySlot={
+          <WatchDemoDialog
+            label={heroContent.secondaryAction.label}
+            videoSrc={demoVideo.src}
+            poster={demoVideo.poster}
+          />
+        }
         features={features}
         backgroundImage="/images/hero.jpg"
       />
