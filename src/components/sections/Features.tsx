@@ -80,17 +80,25 @@ export function Features({ content }: FeaturesProps) {
             return (
               <li
                 key={item.title}
-                className="group rounded-2xl border border-[#e4ddcb] bg-white p-4 shadow-[0_2px_10px_rgba(18,45,29,0.07)] transition-all duration-200 hover:-translate-y-1 hover:border-[#c9dfa7] hover:shadow-[0_16px_32px_-16px_rgba(18,45,29,0.35)]"
+                className="group relative overflow-hidden rounded-2xl border border-[#e6dfcd] bg-gradient-to-b from-white via-white to-[#faf6ea] p-4 shadow-[0_4px_16px_-8px_rgba(18,45,29,0.16)] transition-all duration-200 hover:-translate-y-1 hover:border-[#c9dfa7] hover:shadow-[0_20px_38px_-18px_rgba(18,45,29,0.4)]"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#eef7dd] text-grove ring-1 ring-[#dcebc3] transition-colors group-hover:bg-lime">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-lime/25 blur-2xl transition-colors duration-300 group-hover:bg-lime/45"
+                />
+                <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-forest text-lime shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_6px_12px_-8px_rgba(1,45,36,0.6)] transition-transform duration-200 group-hover:-rotate-3 group-hover:scale-105">
                   <Icon className="h-5 w-5" strokeWidth={1.8} />
                 </span>
-                <h3 className="mt-3 text-[16px] font-bold leading-snug text-forest">
+                <h3 className="relative mt-3.5 text-[16px] font-bold leading-snug tracking-[-0.01em] text-forest">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-[13px] leading-5 text-zinc-600">
+                <p className="relative mt-1.5 text-[13px] leading-[1.55] text-zinc-600">
                   {item.description}
                 </p>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-lime to-leaf transition-transform duration-300 group-hover:scale-x-100"
+                />
               </li>
             );
           })}
