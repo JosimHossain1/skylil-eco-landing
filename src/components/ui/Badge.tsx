@@ -5,14 +5,14 @@ export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
   children: ReactNode;
 };
 
-/** Small eyebrow / status pill. Reusable across sections. */
+/** Small eyebrow / status pill in the brand palette. */
 export function Badge({ className, children, ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-emerald-600/30 " +
-          "bg-emerald-600/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide " +
-          "text-emerald-700 dark:text-emerald-300",
+        "inline-flex items-center gap-1.5 rounded-full border border-forest/15 " +
+          "bg-forest/5 px-3 py-1 text-xs font-semibold uppercase tracking-wide " +
+          "text-forest",
         className,
       )}
       {...props}

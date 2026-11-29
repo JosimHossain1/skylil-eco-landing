@@ -38,7 +38,7 @@ export function Features({ content }: FeaturesProps) {
     <section
       id="features"
       aria-labelledby="features-title"
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-cream py-20 lg:py-24"
+      className="relative isolate flex items-center overflow-hidden bg-cream py-16 lg:py-20"
     >
       <Image
         src="/images/features-bg.jpg"
@@ -49,14 +49,14 @@ export function Features({ content }: FeaturesProps) {
         className="-z-20 object-cover object-left"
       />
 
-      <Container className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_1.1fr] xl:gap-16">
+      <Container className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] xl:gap-12">
         <div className="max-w-[520px]">
-          <Badge className="border-[#cfe6a4] bg-[#e8f7c9] px-4 py-1.5 text-[13px] font-semibold normal-case tracking-normal text-forest">
+          <Badge className="border-[#a9d96b] bg-lime px-4 py-1.5 text-[13px] font-semibold normal-case tracking-normal text-forest shadow-sm">
             {content.badge}
           </Badge>
           <h2
             id="features-title"
-            className="mt-5 text-[36px] font-bold leading-[1.08] tracking-[-0.02em] text-forest sm:text-[44px] lg:text-[50px]"
+            className="mt-4 text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-forest sm:text-[36px] lg:text-[42px]"
           >
             {content.title}
           </h2>
@@ -74,19 +74,19 @@ export function Features({ content }: FeaturesProps) {
           </ButtonLink>
         </div>
 
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
           {content.items.map((item) => {
             const Icon = iconMap[item.icon];
             return (
               <li
                 key={item.title}
-                className="rounded-2xl border border-[#e9e3d6] bg-[#fdfcf7] p-5 shadow-[0_1px_2px_rgba(20,40,20,0.04)]"
+                className="rounded-xl border border-[#e9e3d6] bg-[#fdfcf7] p-4 shadow-[0_1px_2px_rgba(20,40,20,0.04)]"
               >
-                <Icon className="h-7 w-7 text-grove" strokeWidth={1.7} />
-                <h3 className="mt-4 text-[18px] font-bold text-forest">
+                <Icon className="h-6 w-6 text-grove" strokeWidth={1.7} />
+                <h3 className="mt-2.5 text-[17px] font-bold leading-snug text-forest">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-[1.5] text-zinc-600">
+                <p className="mt-1.5 text-[13.5px] leading-5 text-zinc-600">
                   {item.description}
                 </p>
               </li>
