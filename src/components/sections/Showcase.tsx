@@ -42,13 +42,13 @@ export function Showcase({ content }: ShowcaseProps) {
       />
 
       <Container className="relative flex min-h-[560px] items-center py-20 lg:h-full lg:min-h-0 lg:py-0">
-        <div className="max-w-[520px] lg:max-w-[min(520px,24vw)]">
+        <div className="max-w-[520px] lg:max-w-[min(520px,26vw)]">
           <Badge className="border-transparent bg-lime px-4 py-1.5 text-[13px] font-semibold normal-case tracking-normal text-forest">
             {content.badge}
           </Badge>
           <h2
             id="showcase-title"
-            className="mt-5 text-[34px] font-bold leading-[1.06] tracking-[-0.02em] sm:text-[42px] lg:text-[clamp(32px,2.9vw,48px)]"
+            className="mt-5 text-[34px] font-bold leading-[1.06] tracking-[-0.02em] sm:text-[42px] lg:text-[clamp(28px,2.7vw,46px)]"
           >
             {content.title}
             <span className="block text-lime">{content.accent}</span>
