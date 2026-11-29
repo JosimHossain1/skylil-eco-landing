@@ -134,6 +134,60 @@ export const stepsSection = {
   ] satisfies StepItem[],
 } as const;
 
+export type BookingFeature = {
+  icon: "calendar" | "bed" | "card";
+  label: string;
+};
+
+export const bookingSection = {
+  badge: "Seamless Booking Experience",
+  title: "Easy Booking &",
+  accent: "Secure Online Payments",
+  description:
+    "Give your guests a smooth, hassle-free booking experience with real-time availability and secure online payments.",
+  features: [
+    { icon: "calendar", label: "Check\nAvailability" },
+    { icon: "bed", label: "Book\nYour Stay" },
+    { icon: "card", label: "Pay Online\nSecurely" },
+  ] satisfies BookingFeature[],
+} as const;
+
+export type BangladeshFeature = {
+  icon: "pin" | "headset" | "language" | "shield";
+  title: string;
+  description: string;
+};
+
+export const bangladeshSection = {
+  badge: "Designed for Bangladesh",
+  title: "Built for Bangladeshi",
+  accent: "Resorts & Hotels",
+  description:
+    "A solution that understands your business, your guests, and the local market.",
+  features: [
+    {
+      icon: "pin",
+      title: "Local Payment Gateways",
+      description: "bKash, Nagad, Rocket and card payments.",
+    },
+    {
+      icon: "headset",
+      title: "Local Support",
+      description: "Get help from a Bangladesh-based team.",
+    },
+    {
+      icon: "language",
+      title: "Bangla & English Ready",
+      description: "Use the system in your preferred language.",
+    },
+    {
+      icon: "shield",
+      title: "Reliable & Scalable",
+      description: "Built for resorts, hotels and eco-retreats of all sizes.",
+    },
+  ] satisfies BangladeshFeature[],
+} as const;
+
 export const trustedContent = {
   titleLines: ["Trusted by", "Leading Resorts", "Across Bangladesh"],
 } as const;

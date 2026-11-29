@@ -18,7 +18,6 @@ export const siteConfig = {
   nav: [
     { label: "Features", href: "#features" },
     { label: "How It Works", href: "#how-it-works" },
-    { label: "Pricing", href: "#pricing" },
     { label: "Resources", href: "#resources", hasDropdown: true },
   ] satisfies NavLink[],
   requestDemo: { label: "Request a Demo", href: "#demo" },
