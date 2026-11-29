@@ -62,8 +62,8 @@ export default function Home() {
 
       <Features content={featuresSection} />
       <Showcase content={showcaseSection} />
-      <Steps content={stepsSection} />
       <EasyBooking content={bookingSection} />
+      <Steps content={stepsSection} />
       <Bangladesh content={bangladeshSection} />
       <FinalCta content={finalCta} />
       </main>

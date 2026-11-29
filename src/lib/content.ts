@@ -112,7 +112,8 @@ export type StepItem = {
 
 export const stepsSection = {
   badge: "How It Works",
-  title: "Get Started in 3 Simple Steps",
+  title: "Get Started in",
+  accent: "3 Simple Steps",
   description:
     "Set up your resort, launch your booking website, and start receiving online bookings — it's that easy.",
   steps: [

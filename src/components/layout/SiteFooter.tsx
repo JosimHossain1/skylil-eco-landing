@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
 import {
   FacebookIcon,
@@ -7,7 +8,6 @@ import {
   YoutubeIcon,
 } from "@/components/social-icons";
 import { PalmLeaves } from "@/components/section-decor";
-import { NewsletterForm } from "@/components/sections/NewsletterForm";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site";
 
@@ -28,7 +28,7 @@ export function SiteFooter() {
       <PalmLeaves className="-bottom-10 -right-16 h-80 w-80 rotate-[160deg] text-white/[0.035]" />
 
       <Container className="relative py-10 lg:py-12">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_0.7fr_0.7fr_0.7fr_1.25fr] lg:gap-0 lg:divide-x lg:divide-white/10">
+        <div className="grid gap-10 lg:grid-cols-[1.35fr_0.65fr_0.65fr_0.65fr_1.1fr] lg:gap-0 lg:divide-x lg:divide-white/10">
           <div className="lg:pr-8">
             <Logo wordmarkClassName="text-[28px]" />
             <p className="mt-2 text-[14px] text-white/85">
@@ -71,20 +71,50 @@ export function SiteFooter() {
             </div>
           ))}
 
-          <div className="lg:pl-6">
-            <h3 className="text-[16px] font-bold text-white">Stay Updated</h3>
-            <p className="mt-2 max-w-[320px] text-[13px] leading-5 text-white/65">
-              Get product updates, tips and resort business insights.
-            </p>
-            <NewsletterForm />
+          <div className="lg:px-6">
+            <h3 className="text-[16px] font-bold text-white">Contact</h3>
+            <ul className="mt-3.5 space-y-3 text-[13px] leading-5 text-white/70">
+              <li className="flex gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
+                <span>
+                  5th Floor, 7/ka, Pisciculture Housing, Ring Road,
+                  Shyamoli, Dhaka-1207
+                </span>
+              </li>
+              <li>
+                <Link
+                  href="mailto:info@skylil.com"
+                  className="flex items-center gap-2.5 transition-colors hover:text-lime"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-lime" />
+                  info@skylil.com
+                </Link>
+              </li>
+            </ul>
+            <Link
+              href="https://skylil.com/contact"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-lime hover:underline"
+            >
+              Contact Us
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
 
-        <div className="mt-9 flex flex-col gap-3 border-t border-white/10 pt-5 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-9 border-t border-white/10 pt-5 text-center text-[13px] text-white/60">
           <p>{footer.copyright}</p>
-          <p className="flex items-center gap-2">
-            {footer.madeIn}
-            <span aria-hidden="true">🇧🇩</span>
+          <p className="mt-1.5">
+            Powered by{" "}
+            <Link
+              href="https://curlware.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white/80 transition-colors hover:text-lime"
+            >
+              Curlware
+            </Link>
           </p>
         </div>
       </Container>

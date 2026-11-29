@@ -55,6 +55,5 @@ export const siteConfig = {
       },
     ],
     copyright: "© 2026 Skylil Eco. All rights reserved.",
-    madeIn: "Made in Bangladesh",
   },
 } as const;
