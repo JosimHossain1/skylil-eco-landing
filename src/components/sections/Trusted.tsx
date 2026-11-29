@@ -63,7 +63,7 @@ export function Trusted({ titleLines, items, className }: TrustedProps) {
         <div className="flex shrink-0 items-center gap-7 lg:pl-[17px]">
           <span
             aria-hidden="true"
-            className="h-[68px] w-1 rounded-full bg-[#b0ed68]"
+            className="h-[68px] w-1 rounded-full bg-forest"
           />
           <h2
             id="trusted-title"
