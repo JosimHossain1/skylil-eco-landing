@@ -1,12 +1,18 @@
 import { featureIcons, partnerIcons } from "@/components/icons";
+import { Features } from "@/components/sections/Features";
 import { Hero } from "@/components/sections/Hero";
+import { Showcase } from "@/components/sections/Showcase";
+import { Steps } from "@/components/sections/Steps";
 import { Trusted } from "@/components/sections/Trusted";
 import { WatchDemoDialog } from "@/components/sections/WatchDemoDialog";
 import {
   demoVideo,
+  featuresSection,
   heroContent,
   heroFeatures,
   partners,
+  showcaseSection,
+  stepsSection,
   trustedContent,
 } from "@/lib/content";
 
@@ -26,10 +32,7 @@ export default function Home() {
   });
 
   return (
-    <main
-      id="main-content"
-      className="flex flex-1 flex-col lg:min-h-[calc(100svh-86px)]"
-    >
+    <main id="main-content" className="flex flex-1 flex-col">
       <Hero
         badge={heroContent.badge}
         title={heroContent.title}
@@ -48,6 +51,10 @@ export default function Home() {
       />
 
       <Trusted titleLines={trustedContent.titleLines} items={trustedItems} />
+
+      <Features content={featuresSection} />
+      <Showcase content={showcaseSection} />
+      <Steps content={stepsSection} />
     </main>
   );
 }

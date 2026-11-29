@@ -21,6 +21,7 @@ const buttonVariants = cva(
         brandOutline:
           "border-white/55 bg-transparent text-white hover:bg-white/10",
         brandInverse: "bg-white text-deep hover:bg-zinc-100",
+        forest: "bg-[#34731a] text-white hover:bg-[#2b6115]",
       },
       size: {
         default:

@@ -38,6 +38,102 @@ export const demoVideo = {
   poster: "/images/hero.jpg",
 } as const;
 
+export type FeatureCard = {
+  icon: "room" | "booking" | "payments" | "guests" | "analytics" | "website";
+  title: string;
+  description: string;
+};
+
+export const featuresSection = {
+  badge: "All-in-One Solution",
+  title: "Everything You Need to Manage Your Resort",
+  description:
+    "Run your resort or hotel smoothly with a complete management and booking system, built for Bangladeshi businesses.",
+  cta: { label: "Explore All Features", href: "#features" },
+  items: [
+    {
+      icon: "room",
+      title: "Room Management",
+      description:
+        "Create, organize and manage room types, pricing and availability.",
+    },
+    {
+      icon: "booking",
+      title: "Online Booking",
+      description:
+        "Let guests check availability and book rooms directly from your website.",
+    },
+    {
+      icon: "payments",
+      title: "Online Payments",
+      description:
+        "Accept secure payments with popular local gateways in Bangladesh.",
+    },
+    {
+      icon: "guests",
+      title: "Guest Management",
+      description:
+        "Keep all guest details, bookings and stay history in one place.",
+    },
+    {
+      icon: "analytics",
+      title: "Reports & Analytics",
+      description:
+        "Track bookings, revenue, occupancy and performance with clear reports.",
+    },
+    {
+      icon: "website",
+      title: "Your Own Website",
+      description:
+        "Get a beautiful, branded booking website for your resort.",
+    },
+  ] satisfies FeatureCard[],
+} as const;
+
+export const showcaseSection = {
+  badge: "Product Showcase",
+  title: "Your Entire Resort",
+  accent: "at a Glance",
+  description:
+    "A powerful and easy-to-use dashboard to manage bookings, rooms, guests, payments and overall performance.",
+  checklist: [
+    "Real-time booking overview",
+    "Room occupancy & availability",
+    "Revenue and payment tracking",
+    "Guest and stay management",
+  ],
+} as const;
+
+export type StepItem = {
+  icon: "setup" | "publish" | "bookings";
+  title: string;
+  description: string;
+};
+
+export const stepsSection = {
+  badge: "How It Works",
+  title: "Get Started in 3 Simple Steps",
+  description:
+    "Set up your resort, launch your booking website, and start receiving online bookings — it's that easy.",
+  steps: [
+    {
+      icon: "setup",
+      title: "Set Up Your Resort",
+      description: "Add your resort details, rooms and pricing.",
+    },
+    {
+      icon: "publish",
+      title: "Publish Your Website",
+      description: "Get a beautiful booking website in minutes.",
+    },
+    {
+      icon: "bookings",
+      title: "Start Receiving Bookings",
+      description: "Let guests book online and manage everything easily.",
+    },
+  ] satisfies StepItem[],
+} as const;
+
 export const trustedContent = {
   titleLines: ["Trusted by", "Leading Resorts", "Across Bangladesh"],
 } as const;
