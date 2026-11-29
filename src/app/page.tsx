@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { Trusted } from "@/components/sections/Trusted";
 
 export default function Home() {
   return (
@@ -11,6 +12,19 @@ export default function Home() {
         subtitle="Discover eco-friendly products that reduce waste and protect the planet — without compromising on quality."
         primaryAction={{ label: "Shop now", href: "/products" }}
         secondaryAction={{ label: "Learn more", href: "/about", variant: "outline" }}
+      />
+
+      {/* NOTE: placeholder trusted items. Provide real brands and logo paths
+          (your own assets in /public); no logos are generated or invented. */}
+      <Trusted
+        title="Trusted by"
+        items={[
+          { name: "Partner name" },
+          { name: "Partner name" },
+          { name: "Partner name" },
+          { name: "Partner name" },
+          { name: "Partner name" },
+        ]}
       />
     </main>
   );
