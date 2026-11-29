@@ -1,4 +1,5 @@
 import { featureIcons, partnerIcons } from "@/components/icons";
+import { Bangladesh } from "@/components/sections/Bangladesh";
 import { EasyBooking } from "@/components/sections/EasyBooking";
 import { Features } from "@/components/sections/Features";
 import { Hero } from "@/components/sections/Hero";
@@ -7,6 +8,7 @@ import { Steps } from "@/components/sections/Steps";
 import { Trusted } from "@/components/sections/Trusted";
 import { WatchDemoDialog } from "@/components/sections/WatchDemoDialog";
 import {
+  bangladeshSection,
   bookingSection,
   demoVideo,
   featuresSection,
@@ -58,6 +60,7 @@ export default function Home() {
       <Showcase content={showcaseSection} />
       <Steps content={stepsSection} />
       <EasyBooking content={bookingSection} />
+      <Bangladesh content={bangladeshSection} />
     </main>
   );
 }
