@@ -5,7 +5,8 @@ import {
   BedIcon,
   PlayIcon,
 } from "@/components/icons";
-import { ButtonLink, type ButtonVariant } from "@/components/ui/Button";
+import type { ButtonVariant } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 
@@ -125,9 +126,8 @@ export function Hero({
               {primaryAction && (
                 <ButtonLink
                   href={primaryAction.href}
-                  variant={primaryAction.variant ?? "primary"}
-                  size="lg"
-                  className="h-[52px] px-6 text-[17px]"
+                  variant={primaryAction.variant ?? "brand"}
+                  size="cta"
                 >
                   {primaryAction.label}
                   <ActionIcon icon={primaryAction.icon ?? "arrow"} />
@@ -136,9 +136,8 @@ export function Hero({
               {secondaryAction && (
                 <ButtonLink
                   href={secondaryAction.href}
-                  variant={secondaryAction.variant ?? "outlineLight"}
-                  size="lg"
-                  className="h-[52px] px-6 text-[17px]"
+                  variant={secondaryAction.variant ?? "brandOutline"}
+                  size="cta"
                 >
                   <ActionIcon icon={secondaryAction.icon ?? "play"} />
                   {secondaryAction.label}

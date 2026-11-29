@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { CloseIcon, MenuIcon } from "@/components/icons";
 import { NavLinks } from "@/components/layout/NavLinks";
-import { ButtonLink } from "@/components/ui/Button";
+import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/Container";
 import type { NavLink } from "@/lib/site";
 
@@ -15,9 +16,8 @@ export type MobileMenuProps = {
 };
 
 /**
- * Accessible mobile navigation toggle for the forest header. Client component
- * (uses state) that reuses the server-safe NavLinks/ButtonLink/Container
- * primitives.
+ * Accessible mobile navigation toggle for the forest header. Uses the shadcn
+ * Button for the toggle and reuses NavLinks/ButtonLink/Container.
  */
 export function MobileMenu({ links, cta }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
@@ -34,20 +34,22 @@ export function MobileMenu({ links, cta }: MobileMenuProps) {
 
   return (
     <div className="lg:hidden">
-      <button
+      <Button
         type="button"
+        variant="ghost"
+        size="icon"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls={MENU_ID}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-md text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+        className="size-10 text-white hover:bg-white/10 hover:text-white"
       >
         {open ? (
           <CloseIcon className="h-6 w-6" />
         ) : (
           <MenuIcon className="h-6 w-6" />
         )}
-      </button>
+      </Button>
 
       {open && (
         <nav
@@ -64,8 +66,8 @@ export function MobileMenu({ links, cta }: MobileMenuProps) {
             {cta && (
               <ButtonLink
                 href={cta.href}
-                variant="primary"
-                size="md"
+                variant="brand"
+                size="cta"
                 className="mt-2 w-full"
                 onClick={() => setOpen(false)}
               >
