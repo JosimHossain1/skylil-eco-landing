@@ -51,7 +51,7 @@ export function Features({ content }: FeaturesProps) {
 
       <Container className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] xl:gap-12">
         <div className="max-w-[520px]">
-          <Badge className="border-[#a9d96b] bg-lime px-4 py-1.5 text-[13px] font-semibold normal-case tracking-normal text-forest shadow-sm">
+          <Badge className="border-forest bg-forest px-4 py-1.5 text-[13px] font-semibold normal-case tracking-normal text-white shadow-sm">
             {content.badge}
           </Badge>
           <h2

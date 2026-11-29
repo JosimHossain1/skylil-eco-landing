@@ -48,7 +48,7 @@ export function Steps({ content }: StepsProps) {
 
       <Container className="relative">
         <div className="max-w-[860px]">
-          <Badge className="border-[#cfe6a4] bg-[#e8f7c9] px-4 py-1.5 text-[13px] font-semibold normal-case tracking-normal text-forest">
+          <Badge className="border-forest bg-forest px-4 py-1.5 text-[13px] font-semibold normal-case tracking-normal text-white">
             {content.badge}
           </Badge>
           <h2
