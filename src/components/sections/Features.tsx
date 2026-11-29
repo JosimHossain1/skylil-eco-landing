@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   BarChart3,
   BedDouble,
@@ -6,7 +7,6 @@ import {
   MonitorSmartphone,
   Users,
 } from "lucide-react";
-import { PalmLeaves, SoftHills } from "@/components/decorations";
 import { ArrowRightIcon } from "@/components/icons";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -40,9 +40,14 @@ export function Features({ content }: FeaturesProps) {
       aria-labelledby="features-title"
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-cream py-20 lg:py-24"
     >
-      <SoftHills className="bottom-0 left-0 h-[42%] w-[72%] opacity-80" />
-      <PalmLeaves className="-left-8 -top-8 h-56 w-56 text-[#3f6b2f] opacity-25" />
-      <PalmLeaves className="-right-10 -top-10 h-40 w-40 rotate-90 text-[#3f6b2f] opacity-15" />
+      <Image
+        src="/images/features-bg.jpg"
+        alt=""
+        aria-hidden="true"
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover object-left"
+      />
 
       <Container className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_1.1fr] xl:gap-16">
         <div className="max-w-[520px]">
