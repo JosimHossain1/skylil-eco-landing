@@ -1,0 +1,97 @@
+---
+import { Send } from "lucide-astro";
+import Button from "@/components/ui/Button.astro";
+
+const inputClass =
+  "w-full rounded-lg border border-[#e3ddcd] bg-[#fbfaf4] px-3.5 py-2.5 text-[14px] text-[#08231b] outline-none transition placeholder:text-zinc-400 focus:border-[#9fbf6f] focus:ring-2 focus:ring-lime/40";
+---
+
+<form data-contact-form class="space-y-4">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="space-y-1.5 text-[13px] font-semibold text-[#08231b]">
+      Name
+      <input
+        name="name"
+        required
+        autocomplete="name"
+        placeholder="Your name"
+        class={inputClass}
+      />
+    </label>
+    <label class="space-y-1.5 text-[13px] font-semibold text-[#08231b]">
+      Email
+      <input
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder="you@example.com"
+        class={inputClass}
+      />
+    </label>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="space-y-1.5 text-[13px] font-semibold text-[#08231b]">
+      Resort / property
+      <input
+        name="property"
+        autocomplete="organization"
+        placeholder="Your resort name"
+        class={inputClass}
+      />
+    </label>
+    <label class="space-y-1.5 text-[13px] font-semibold text-[#08231b]">
+      Phone
+      <input
+        type="tel"
+        name="phone"
+        autocomplete="tel"
+        placeholder="+880 1XXX-XXXXXX"
+        class={inputClass}
+      />
+    </label>
+  </div>
+  <label class="block space-y-1.5 text-[13px] font-semibold text-[#08231b]">
+    Message
+    <textarea
+      name="message"
+      required
+      rows="5"
+      placeholder="Tell us about your resort and what you need."
+      class={inputClass}></textarea>
+  </label>
+  <Button type="submit" variant="brand" size="cta" class="w-full sm:w-auto">
+    Send message
+    <Send class="h-4 w-4" />
+  </Button>
+  <p aria-live="polite" class="min-h-5">
+    <span
+      data-contact-status
+      class="hidden text-[13px] font-medium text-[#2f6b1f]"
+    >
+      Thanks! Your message has been received. We&apos;ll reply soon.
+    </span>
+  </p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("form[data-contact-form]").forEach(
+    (form) => {
+      const status = form.querySelector<HTMLElement>("[data-contact-status]");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        form.reset();
+        status?.classList.remove("hidden");
+      });
+
+      form.addEventListener("input", () => {
+        status?.classList.add("hidden");
+      });
+    },
+  );
+</script>

@@ -1,0 +1,278 @@
+---
+import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-astro";
+import Badge from "@/components/ui/Badge.astro";
+import Container from "@/components/ui/Container.astro";
+import SectionBackdrop from "@/components/ui/SectionBackdrop.astro";
+import { reviewsSection } from "@/lib/content";
+
+const reviews = reviewsSection.reviews;
+const featured = reviews[0];
+const previews = reviews.slice(1, 3);
+---
+
+<section
+  id="reviews"
+  aria-labelledby="reviews-title"
+  aria-roledescription="carousel"
+  class="relative isolate overflow-hidden bg-[#f7f8ee] py-20 lg:py-24"
+>
+  <SectionBackdrop class="object-[center_35%]" />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-32 top-0 -z-10 h-80 w-80 rounded-full bg-lime/20 blur-[100px]"
+  >
+  </div>
+
+  <Container class="relative">
+    <div class="mx-auto max-w-[680px] text-center">
+      <Badge
+        class="border-forest bg-forest px-4 py-1.5 text-[13px] font-semibold normal-case tracking-normal text-white"
+      >
+        {reviewsSection.badge}
+      </Badge>
+      <h2
+        id="reviews-title"
+        class="mt-4 text-[32px] font-bold leading-[1.08] tracking-[-0.02em] text-[#08231b] sm:text-[38px] lg:text-[46px]"
+      >
+        {reviewsSection.title}
+      </h2>
+      <p
+        class="mx-auto mt-4 max-w-[560px] text-[15px] leading-6 text-[#33453c] lg:text-[16px] lg:leading-7"
+      >
+        {reviewsSection.description}
+      </p>
+    </div>
+
+    <div
+      id="review-carousel"
+      data-reviews={JSON.stringify(reviews)}
+      class="mt-12 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]"
+    >
+      <article
+        class="relative overflow-hidden rounded-[28px] bg-[#0b3627] p-7 text-white shadow-[0_30px_70px_-35px_rgba(11,54,39,0.75)] sm:p-9"
+      >
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-lime/15 blur-3xl"
+        >
+        </div>
+
+        <div class="flex items-start justify-between gap-4">
+          <Quote class="h-8 w-8 text-lime/70" />
+          <div class="flex gap-2">
+            <button
+              id="review-prev"
+              type="button"
+              aria-label="Previous review"
+              class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-lime hover:bg-lime hover:text-forest"
+            >
+              <ChevronLeft class="h-4 w-4" />
+            </button>
+            <button
+              id="review-next"
+              type="button"
+              aria-label="Next review"
+              class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-lime hover:bg-lime hover:text-forest"
+            >
+              <ChevronRight class="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 flex gap-1" aria-label="5 out of 5 stars">
+          {Array.from({ length: 5 }).map(() => (
+            <Star class="h-3.5 w-3.5 fill-lime text-lime" />
+          ))}
+        </div>
+
+        <div id="review-content" class="review-enter">
+          <blockquote
+            id="review-quote"
+            class="mt-4 text-[18px] font-medium leading-8 text-white/90 sm:text-[20px] sm:leading-9"
+          >
+            “{featured.quote}”
+          </blockquote>
+          <div class="mt-8 flex items-center gap-3">
+            <span
+              id="review-initials"
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lime text-[12px] font-bold text-forest"
+            >
+              {featured.initials}
+            </span>
+            <div>
+              <p id="review-role" class="text-[14px] font-semibold">
+                {featured.role}
+              </p>
+              <p id="review-meta" class="text-[12px] text-white/60">
+                {featured.location} · {featured.meta}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="review-dots" class="mt-7 flex gap-1.5">
+          {reviews.map((_, index) => (
+            <button
+              type="button"
+              aria-label={`Show review ${index + 1}`}
+              aria-current={index === 0}
+              class={
+                index === 0
+                  ? "h-1.5 w-6 rounded-full bg-lime transition-all"
+                  : "h-1.5 w-1.5 rounded-full bg-white/25 transition-all hover:bg-white/50"
+              }
+            >
+            </button>
+          ))}
+        </div>
+      </article>
+
+      <div id="review-previews" class="grid gap-5">
+        {previews.map((review) => (
+          <button
+            type="button"
+            aria-label={`Show review from ${review.role}, ${review.location}`}
+            class="review-preview rounded-2xl border border-[#e8e3d5] bg-white p-6 text-left shadow-[0_8px_28px_-22px_rgba(18,45,29,0.35)] transition-all duration-200 hover:-translate-y-1 hover:border-[#c9dfa7] hover:shadow-[0_20px_44px_-26px_rgba(18,45,29,0.4)]"
+          >
+            <div class="flex gap-1" aria-label="5 out of 5 stars">
+              {Array.from({ length: 5 }).map(() => (
+                <Star class="h-3.5 w-3.5 fill-lime text-lime" />
+              ))}
+            </div>
+            <blockquote class="preview-quote mt-3 text-[14px] leading-6 text-zinc-600">
+              “{review.quote}”
+            </blockquote>
+            <div class="mt-4 flex items-center gap-2.5">
+              <span class="preview-initials flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest text-[11px] font-bold text-lime">
+                {review.initials}
+              </span>
+              <div>
+                <p class="preview-role text-[13px] font-semibold text-[#08231b]">
+                  {review.role}
+                </p>
+                <p class="preview-meta text-[11px] text-zinc-500">
+                  {review.location} · {review.meta}
+                </p>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  type Review = {
+    quote: string;
+    initials: string;
+    role: string;
+    location: string;
+    meta: string;
+  };
+
+  const carousel = document.getElementById("review-carousel");
+
+  if (carousel) {
+    const reviews: Review[] = JSON.parse(carousel.dataset.reviews ?? "[]");
+    const quoteEl = document.getElementById("review-quote");
+    const initialsEl = document.getElementById("review-initials");
+    const roleEl = document.getElementById("review-role");
+    const metaEl = document.getElementById("review-meta");
+    const content = document.getElementById("review-content");
+    const dots = Array.from(
+      carousel.querySelectorAll<HTMLButtonElement>("#review-dots button"),
+    );
+    const previews = Array.from(
+      carousel.querySelectorAll<HTMLButtonElement>(".review-preview"),
+    );
+
+    let active = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+
+    const render = (animate = true) => {
+      const review = reviews[active];
+      if (!review) return;
+
+      if (quoteEl) quoteEl.textContent = `“${review.quote}”`;
+      if (initialsEl) initialsEl.textContent = review.initials;
+      if (roleEl) roleEl.textContent = review.role;
+      if (metaEl) metaEl.textContent = `${review.location} · ${review.meta}`;
+
+      dots.forEach((dot, index) => {
+        const isActive = index === active;
+        dot.setAttribute("aria-current", String(isActive));
+        dot.className = isActive
+          ? "h-1.5 w-6 rounded-full bg-lime transition-all"
+          : "h-1.5 w-1.5 rounded-full bg-white/25 transition-all hover:bg-white/50";
+      });
+
+      previews.forEach((button, index) => {
+        const preview = reviews[(active + index + 1) % reviews.length];
+        if (!preview) return;
+        button.setAttribute(
+          "aria-label",
+          `Show review from ${preview.role}, ${preview.location}`,
+        );
+        const quote = button.querySelector(".preview-quote");
+        const initials = button.querySelector(".preview-initials");
+        const role = button.querySelector(".preview-role");
+        const meta = button.querySelector(".preview-meta");
+        if (quote) quote.textContent = `“${preview.quote}”`;
+        if (initials) initials.textContent = preview.initials;
+        if (role) role.textContent = preview.role;
+        if (meta) meta.textContent = `${preview.location} · ${preview.meta}`;
+      });
+
+      if (animate && content) {
+        content.classList.remove("review-enter");
+        void content.offsetWidth;
+        content.classList.add("review-enter");
+      }
+    };
+
+    const setActive = (next: number) => {
+      active = (next + reviews.length) % reviews.length;
+      render();
+    };
+
+    document
+      .getElementById("review-prev")
+      ?.addEventListener("click", () => setActive(active - 1));
+    document
+      .getElementById("review-next")
+      ?.addEventListener("click", () => setActive(active + 1));
+
+    dots.forEach((dot, index) =>
+      dot.addEventListener("click", () => setActive(index)),
+    );
+
+    previews.forEach((button, index) =>
+      button.addEventListener("click", () => setActive(active + index + 1)),
+    );
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    const stop = () => {
+      if (timer) clearInterval(timer);
+      timer = undefined;
+    };
+
+    const start = () => {
+      if (reduceMotion || reviews.length < 2) return;
+      stop();
+      timer = setInterval(() => setActive(active + 1), 6500);
+    };
+
+    carousel.addEventListener("mouseenter", stop);
+    carousel.addEventListener("mouseleave", start);
+    carousel.addEventListener("focusin", stop);
+    carousel.addEventListener("focusout", (event) => {
+      if (!carousel.contains(event.relatedTarget as Node)) start();
+    });
+
+    start();
+  }
+</script>

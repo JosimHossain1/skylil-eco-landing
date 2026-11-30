@@ -1,4 +1,4 @@
-import type { FeatureIconName, PartnerIconName } from "@/components/icons";
+import type { FeatureIconName, PartnerIconName } from "@/lib/icons";
 import { siteConfig } from "@/lib/site";
 
 export type Feature = {

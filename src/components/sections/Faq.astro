@@ -1,0 +1,90 @@
+---
+import { ArrowRight, MessageCircleQuestion, Plus } from "lucide-astro";
+import Badge from "@/components/ui/Badge.astro";
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+import Container from "@/components/ui/Container.astro";
+import SectionBackdrop from "@/components/ui/SectionBackdrop.astro";
+import { faqSection } from "@/lib/content";
+---
+
+<section
+  id="faq"
+  aria-labelledby="faq-title"
+  class="relative isolate overflow-hidden bg-[#f7f8ee] py-20 lg:py-24"
+>
+  <SectionBackdrop class="object-[center_60%] scale-x-[-1]" />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-32 top-1/4 -z-10 h-80 w-80 rounded-full bg-lime/20 blur-[110px]"
+  >
+  </div>
+
+  <Container
+    class="relative grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16"
+  >
+    <div class="max-w-[460px]">
+      <Badge
+        class="inline-flex items-center gap-2 border-forest bg-forest px-4 py-1.5 text-[13px] font-semibold normal-case tracking-normal text-white"
+      >
+        {faqSection.badge}
+      </Badge>
+      <h2
+        id="faq-title"
+        class="mt-4 text-[32px] font-bold leading-[1.08] tracking-[-0.02em] text-[#08231b] sm:text-[38px] lg:text-[clamp(30px,2.7vw,50px)]"
+      >
+        {faqSection.title}
+        <span class="block text-[#2f6b1f]">{faqSection.accent}</span>
+      </h2>
+      <p
+        class="mt-4 max-w-[430px] text-[15px] leading-6 text-[#33453c] lg:text-[16px] lg:leading-7"
+      >
+        {faqSection.description}
+      </p>
+
+      <div
+        class="mt-8 rounded-2xl bg-forest p-6 text-white shadow-[0_20px_50px_-30px_rgba(1,45,36,0.8)]"
+      >
+        <span
+          class="flex h-11 w-11 items-center justify-center rounded-full bg-lime text-forest"
+        >
+          <MessageCircleQuestion class="h-5 w-5" stroke-width={2} />
+        </span>
+        <h3 class="mt-4 text-[18px] font-bold">{faqSection.helpTitle}</h3>
+        <p class="mt-1.5 text-[13.5px] leading-5 text-white/70">
+          {faqSection.helpDescription}
+        </p>
+        <ButtonLink
+          href={faqSection.helpAction.href}
+          variant="brand"
+          size="nav"
+          class="mt-5"
+        >
+          {faqSection.helpAction.label}
+          <ArrowRight class="h-4 w-4" />
+        </ButtonLink>
+      </div>
+    </div>
+
+    <div class="space-y-3">
+      {faqSection.items.map((item) => (
+        <details
+          class="group overflow-hidden rounded-2xl border border-[#e8e3d5] bg-white shadow-[0_8px_28px_-24px_rgba(18,45,29,0.35)] transition-colors duration-200 open:border-[#c9dfa7]"
+        >
+          <summary
+            class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-[15.5px] font-semibold text-[#08231b] transition-colors hover:text-[#2f6b1f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-lime"
+          >
+            {item.question}
+            <span
+              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eef5e0] text-[#2f6b1f] transition-all duration-200 group-open:rotate-45 group-open:bg-lime group-open:text-forest"
+            >
+              <Plus class="h-4 w-4" stroke-width={2.4} />
+            </span>
+          </summary>
+          <div class="faq-answer px-5 pb-5 pr-14 text-[14px] leading-6 text-[#4a5c53]">
+            {item.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,47 @@
+---
+import CustomIcon from "@/components/CustomIcon.astro";
+import { cn } from "@/lib/utils";
+import type { NavLink } from "@/lib/site";
+
+interface Props {
+  links: readonly NavLink[];
+  orientation?: "horizontal" | "vertical";
+  class?: string;
+  linkClass?: string;
+}
+
+const {
+  links,
+  orientation = "horizontal",
+  class: className,
+  linkClass,
+} = Astro.props;
+---
+
+<ul
+  role="list"
+  class={cn(
+    orientation === "horizontal"
+      ? "flex items-center gap-1"
+      : "flex flex-col gap-1",
+    className,
+  )}
+>
+  {links.map((link) => (
+    <li>
+      <a
+        href={link.href}
+        class={cn(
+          "inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-[17px] font-medium text-white/95 transition-colors hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
+          orientation === "vertical" && "w-full",
+          linkClass,
+        )}
+      >
+        {link.label}
+        {link.hasDropdown && (
+          <CustomIcon name="chevronDown" class="h-4 w-4 opacity-90" />
+        )}
+      </a>
+    </li>
+  ))}
+</ul>

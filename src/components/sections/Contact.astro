@@ -1,0 +1,98 @@
+---
+import { Clock, Globe, Mail, MapPin } from "lucide-astro";
+import Badge from "@/components/ui/Badge.astro";
+import Container from "@/components/ui/Container.astro";
+import SectionBackdrop from "@/components/ui/SectionBackdrop.astro";
+import ContactForm from "@/components/sections/ContactForm.astro";
+import { contactSection } from "@/lib/content";
+
+const iconMap = {
+  pin: MapPin,
+  mail: Mail,
+  globe: Globe,
+  clock: Clock,
+} as const;
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-title"
+  class="relative isolate overflow-hidden bg-[#f7f8ee] py-20 lg:py-24"
+>
+  <SectionBackdrop class="object-[center_80%]" />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-lime/20 blur-[100px]"
+  >
+  </div>
+
+  <Container
+    class="relative grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16"
+  >
+    <div class="max-w-[500px]">
+      <Badge
+        class="inline-flex items-center gap-2 border-forest bg-forest px-4 py-1.5 text-[13px] font-semibold normal-case tracking-normal text-white"
+      >
+        {contactSection.badge}
+      </Badge>
+      <h2
+        id="contact-title"
+        class="mt-4 text-[32px] font-bold leading-[1.08] tracking-[-0.02em] text-[#08231b] sm:text-[38px] lg:text-[clamp(30px,2.7vw,50px)]"
+      >
+        {contactSection.title}
+        <span class="block text-[#2f6b1f]">{contactSection.accent}</span>
+      </h2>
+      <p
+        class="mt-4 max-w-[460px] text-[15px] leading-6 text-[#33453c] lg:text-[16px] lg:leading-7"
+      >
+        {contactSection.description}
+      </p>
+
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+        {contactSection.details.map((detail) => {
+          const Icon = iconMap[detail.icon];
+          return (
+            <li class="flex gap-3 rounded-2xl border border-[#e8e3d5] bg-white p-4 shadow-[0_6px_24px_-20px_rgba(18,45,29,0.35)]">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest text-lime">
+                <Icon class="h-[18px] w-[18px]" stroke-width={1.9} />
+              </span>
+              <span class="min-w-0">
+                <span class="block text-[13.5px] font-bold text-[#08231b]">
+                  {detail.title}
+                </span>
+                {detail.lines.map((line) =>
+                  detail.href ? (
+                    <a
+                      href={detail.href}
+                      class="mt-0.5 block break-words text-[13px] leading-5 text-zinc-600 transition-colors hover:text-[#2f6b1f]"
+                    >
+                      {line}
+                    </a>
+                  ) : (
+                    <span class="mt-0.5 block text-[13px] leading-5 text-zinc-600">
+                      {line}
+                    </span>
+                  ),
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <div
+      class="rounded-[28px] border border-[#e8e3d5] bg-white p-6 shadow-[0_20px_60px_-30px_rgba(18,45,29,0.35)] sm:p-8"
+    >
+      <h3 class="text-[24px] font-bold text-[#08231b]">
+        {contactSection.formTitle}
+      </h3>
+      <p class="mt-2 text-[14px] leading-6 text-zinc-600">
+        {contactSection.formDescription}
+      </p>
+      <div class="mt-6">
+        <ContactForm />
+      </div>
+    </div>
+  </Container>
+</section>

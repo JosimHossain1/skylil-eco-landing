@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Skylil Eco — Landing
 
-## Getting Started
+Marketing site for Skylil Eco, built with [Astro](https://astro.build) and Tailwind CSS v4.
 
-First, run the development server:
+## Stack
+
+- **Astro 7** — static multi-page site, zero framework runtime
+- **Tailwind CSS 4** via `@tailwindcss/vite`
+- **Lucide** icons (`lucide-astro`) + a small custom SVG icon set
+- **Fontsource** for self-hosted Poppins / Noto Sans Bengali
+- Vanilla TypeScript for the few interactive pieces (header, mobile menu, reviews carousel, contact form, FAQ uses native `<details>`)
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install       # install dependencies
+bun run dev       # start the dev server (http://localhost:4321)
+bun run check     # type-check Astro + TS files
+bun run build     # build the static site to dist/
+bun run preview   # preview the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Astro's dev server also supports background mode:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+bunx astro dev --background
+bunx astro dev status
+bunx astro dev logs
+bunx astro dev stop
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+```
+src/
+  layouts/Layout.astro      # <head>, fonts, header, skip link
+  pages/                    # index, about, contact, privacy-policy
+  components/
+    layout/                 # Navbar, MobileMenu, Logo, NavLinks, PageHero, Footer
+    sections/               # Hero, Trusted, Features, Showcase, EasyBooking,
+                            # Steps, Reviews, Faq, Contact, ContactForm, Bangladesh
+    ui/                     # Container, Badge, Button, ButtonLink, SectionBackdrop
+    CustomIcon.astro        # brand + partner + social SVG icons
+  lib/                      # site config, page content, icon types, cn helper
+  styles/global.css         # Tailwind entry + theme tokens
+  assets/payments/          # payment method logos
+public/
+  images/                   # photography and section backgrounds
+  favicon.ico
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All pages are prerendered at build time; the site can be deployed to any static host.

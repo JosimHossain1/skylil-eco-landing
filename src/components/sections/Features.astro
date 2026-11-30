@@ -1,0 +1,84 @@
+---
+import {
+  BedDouble,
+  CalendarCheck2,
+  ChartColumn,
+  CreditCard,
+  MonitorSmartphone,
+  Users,
+} from "lucide-astro";
+import CustomIcon from "@/components/CustomIcon.astro";
+import Badge from "@/components/ui/Badge.astro";
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+import Container from "@/components/ui/Container.astro";
+import SectionBackdrop from "@/components/ui/SectionBackdrop.astro";
+import { featuresSection } from "@/lib/content";
+
+const iconMap = {
+  room: BedDouble,
+  booking: CalendarCheck2,
+  payments: CreditCard,
+  guests: Users,
+  analytics: ChartColumn,
+  website: MonitorSmartphone,
+} as const;
+---
+
+<section
+  id="features"
+  aria-labelledby="features-title"
+  class="relative isolate flex items-center overflow-hidden bg-[#f7f8ee] py-16 lg:py-20"
+>
+  <SectionBackdrop class="object-[center_60%]" />
+
+  <Container
+    class="relative grid items-center gap-10 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] xl:gap-12"
+  >
+    <div class="max-w-[520px]">
+      <Badge
+        class="border-forest bg-forest px-4 py-1.5 text-[13px] font-semibold normal-case tracking-normal text-white shadow-sm"
+      >
+        {featuresSection.badge}
+      </Badge>
+      <h2
+        id="features-title"
+        class="mt-4 text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-forest sm:text-[36px] lg:text-[42px]"
+      >
+        {featuresSection.title}
+      </h2>
+      <p
+        class="mt-4 max-w-[420px] text-[15px] leading-6 text-[#33453c] lg:text-[16px] lg:leading-7"
+      >
+        {featuresSection.description}
+      </p>
+      <ButtonLink
+        href={featuresSection.cta.href}
+        variant="forest"
+        size="nav"
+        class="mt-6"
+      >
+        {featuresSection.cta.label}
+        <CustomIcon name="arrowRight" class="h-4 w-4" />
+      </ButtonLink>
+    </div>
+
+    <ul class="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+      {featuresSection.items.map((item) => {
+        const Icon = iconMap[item.icon];
+        return (
+          <li class="group rounded-2xl border border-[#e7e1d1] bg-[#f8f6ee] p-4 shadow-[0_6px_18px_-14px_rgba(18,45,29,0.25)] transition-all duration-200 hover:-translate-y-1 hover:border-[#c9dfa7] hover:bg-white hover:shadow-[0_16px_34px_-22px_rgba(18,45,29,0.4)]">
+            <span class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-forest text-lime shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_6px_12px_-8px_rgba(1,45,36,0.6)] transition-transform duration-200 group-hover:-rotate-3 group-hover:scale-105">
+              <Icon class="h-5 w-5" stroke-width={1.7} />
+            </span>
+            <h3 class="relative mt-3.5 text-[16px] font-bold leading-snug tracking-[-0.01em] text-forest">
+              {item.title}
+            </h3>
+            <p class="relative mt-1.5 text-[13px] leading-[1.55] text-zinc-600">
+              {item.description}
+            </p>
+          </li>
+        );
+      })}
+    </ul>
+  </Container>
+</section>

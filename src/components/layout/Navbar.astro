@@ -1,0 +1,54 @@
+---
+import CustomIcon from "@/components/CustomIcon.astro";
+import Logo from "@/components/layout/Logo.astro";
+import MobileMenu from "@/components/layout/MobileMenu.astro";
+import NavLinks from "@/components/layout/NavLinks.astro";
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+import Container from "@/components/ui/Container.astro";
+import { siteConfig } from "@/lib/site";
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 w-full border-b-0 bg-forest"
+>
+  <Container class="relative flex h-[86px] items-center justify-between gap-6">
+    <Logo />
+
+    <div class="hidden items-center gap-8 lg:flex">
+      <nav aria-label="Primary">
+        <NavLinks links={siteConfig.nav} />
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <ButtonLink
+          href={siteConfig.requestDemo.href}
+          variant="brandOutline"
+          size="nav"
+        >
+          {siteConfig.requestDemo.label}
+        </ButtonLink>
+        <ButtonLink
+          href={siteConfig.getStarted.href}
+          variant="brand"
+          size="nav"
+        >
+          {siteConfig.getStarted.label}
+          <CustomIcon name="arrowRight" class="h-5 w-5" />
+        </ButtonLink>
+      </div>
+    </div>
+
+    <MobileMenu links={siteConfig.nav} cta={siteConfig.getStarted} />
+  </Container>
+</header>
+
+<script>
+  const header = document.getElementById("site-header");
+  if (header) {
+    const onScroll = () =>
+      header.classList.toggle("is-scrolled", window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+</script>

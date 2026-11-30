@@ -1,0 +1,32 @@
+---
+import { cn } from "@/lib/utils";
+import {
+  buttonVariants,
+  type ButtonSize,
+  type ButtonVariant,
+} from "@/components/ui/buttonStyles";
+
+interface Props {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  type?: "button" | "submit" | "reset";
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  variant = "default",
+  size = "default",
+  type = "button",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<button
+  type={type}
+  class={cn(buttonVariants({ variant, size }), className)}
+  {...rest}
+>
+  <slot />
+</button>

@@ -1,0 +1,83 @@
+---
+import CustomIcon from "@/components/CustomIcon.astro";
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+import Container from "@/components/ui/Container.astro";
+import NavLinks from "@/components/layout/NavLinks.astro";
+import { buttonVariants } from "@/components/ui/buttonStyles";
+import { cn } from "@/lib/utils";
+import type { NavLink } from "@/lib/site";
+
+interface Props {
+  links: readonly NavLink[];
+  cta?: NavLink;
+}
+
+const { links, cta } = Astro.props;
+---
+
+<div class="lg:hidden">
+  <button
+    id="menu-toggle"
+    type="button"
+    aria-label="Open menu"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+    class={cn(
+      buttonVariants({ variant: "ghost", size: "icon" }),
+      "size-10 text-white hover:bg-white/10 hover:text-white",
+    )}
+  >
+    <span id="menu-icon-open">
+      <CustomIcon name="menu" class="h-6 w-6" />
+    </span>
+    <span id="menu-icon-close" class="hidden">
+      <CustomIcon name="close" class="h-6 w-6" />
+    </span>
+  </button>
+
+  <nav
+    id="mobile-menu"
+    aria-label="Mobile"
+    hidden
+    class="absolute inset-x-0 top-full border-b border-white/10 bg-forest py-4"
+  >
+    <Container class="flex flex-col gap-2">
+      <NavLinks links={links} orientation="vertical" />
+      {cta && (
+        <ButtonLink
+          href={cta.href}
+          variant="brand"
+          size="cta"
+          class="mt-2 w-full"
+        >
+          {cta.label}
+        </ButtonLink>
+      )}
+    </Container>
+  </nav>
+</div>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const openIcon = document.getElementById("menu-icon-open");
+  const closeIcon = document.getElementById("menu-icon-close");
+
+  if (toggle && menu && openIcon && closeIcon) {
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      openIcon.classList.toggle("hidden", open);
+      closeIcon.classList.toggle("hidden", !open);
+    };
+
+    toggle.addEventListener("click", () => setOpen(menu.hasAttribute("hidden")));
+    menu
+      .querySelectorAll("a")
+      .forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
+  }
+</script>

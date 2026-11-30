@@ -1,0 +1,39 @@
+---
+import CustomIcon from "@/components/CustomIcon.astro";
+import { siteConfig } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  href?: string;
+  name?: string;
+  class?: string;
+  wordmarkClass?: string;
+  iconOnly?: boolean;
+}
+
+const {
+  href = "/",
+  name = siteConfig.name,
+  class: className,
+  wordmarkClass,
+  iconOnly = false,
+} = Astro.props;
+---
+
+<a
+  href={href}
+  class={cn("inline-flex items-center gap-2.5", className)}
+  aria-label={name}
+>
+  <CustomIcon name="logoMark" class="h-9 w-9 shrink-0" />
+  {!iconOnly && (
+    <span
+      class={cn(
+        "text-[30px] font-bold leading-none tracking-[-0.02em] text-white",
+        wordmarkClass,
+      )}
+    >
+      {name}
+    </span>
+  )}
+</a>

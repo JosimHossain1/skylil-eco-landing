@@ -1,0 +1,50 @@
+---
+import CustomIcon from "@/components/CustomIcon.astro";
+import Container from "@/components/ui/Container.astro";
+import { partners, trustedContent } from "@/lib/content";
+---
+
+<section id="trusted" aria-labelledby="trusted-title" class="relative isolate overflow-hidden bg-[#f7f8ee]">
+  <img
+    src="/images/features-bg.webp"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-[center_45%]"
+  />
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[#f7f8ee]/75"></div>
+
+  <Container
+    class="relative flex flex-col gap-8 py-8 lg:min-h-[179px] lg:flex-row lg:items-center lg:gap-10 lg:pt-0 lg:pb-[30px]"
+  >
+    <div class="flex shrink-0 items-center gap-7 lg:pl-[17px]">
+      <span aria-hidden="true" class="h-[68px] w-1 rounded-full bg-forest"></span>
+      <h2
+        id="trusted-title"
+        class="text-[24px] font-bold leading-[1.12] text-[#0b1a10] lg:text-[26px]"
+      >
+        {trustedContent.titleLines.map((line) => (
+          <span class="block">{line}</span>
+        ))}
+      </h2>
+    </div>
+
+    <ul
+      role="list"
+      class="grid flex-1 grid-cols-2 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-line"
+    >
+      {partners.map((partner) => (
+        <li class="flex flex-col items-center justify-center px-4 text-center">
+          <span class="text-deep" aria-hidden="true">
+            <CustomIcon name={partner.icon} class="h-11 w-11" />
+          </span>
+          <span class="mt-2 text-[22px] font-bold leading-none text-deep">
+            {partner.name}
+          </span>
+          <span class="mt-1.5 text-[16px] leading-none text-deep/85">
+            {partner.subtitle}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

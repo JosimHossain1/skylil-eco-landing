@@ -1,0 +1,167 @@
+---
+import CustomIcon from "@/components/CustomIcon.astro";
+import type { IconName } from "@/lib/icons";
+import Logo from "@/components/layout/Logo.astro";
+import Container from "@/components/ui/Container.astro";
+import { siteConfig } from "@/lib/site";
+
+const { footer } = siteConfig;
+
+const SOCIALS: { label: string; href: string; icon: IconName }[] = [
+  { label: "Facebook", href: "#", icon: "facebook" },
+  { label: "YouTube", href: "#", icon: "youtube" },
+  { label: "LinkedIn", href: "#", icon: "linkedin" },
+  { label: "Instagram", href: "#", icon: "instagram" },
+];
+---
+
+<footer class="relative overflow-hidden bg-[#032820] text-white">
+  <CustomIcon
+    name="palmLeaves"
+    class="pointer-events-none absolute -bottom-10 -left-16 h-80 w-80 -rotate-12 text-white/[0.035]"
+  />
+  <CustomIcon
+    name="palmLeaves"
+    class="pointer-events-none absolute -bottom-10 -right-16 h-80 w-80 rotate-[160deg] text-white/[0.035]"
+  />
+
+  <Container class="relative py-10 lg:py-12">
+    <div
+      class="grid gap-10 lg:grid-cols-[1.35fr_0.65fr_0.65fr_1.1fr] lg:gap-0 lg:divide-x lg:divide-white/10"
+    >
+      <div class="lg:pr-8">
+        <Logo wordmarkClass="text-[28px]" />
+        <p class="mt-2 text-[14px] text-white/85">
+          Resort &amp; Hotel Management System
+        </p>
+        <p class="mt-3 max-w-[300px] text-[13px] leading-5 text-white/65">
+          {footer.description}
+        </p>
+        <div class="mt-5 flex items-center gap-3">
+          {SOCIALS.map((social) => (
+            <a
+              href={social.href}
+              aria-label={social.label}
+              class="text-white/80 transition-colors hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+            >
+              <CustomIcon name={social.icon} class="h-[18px] w-[18px]" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {footer.columns.map((column) => (
+        <div class="lg:px-6">
+          <h3 class="text-[16px] font-bold text-white">{column.title}</h3>
+          <ul class="mt-3.5 space-y-2.5">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-[14px] text-white/70 transition-colors hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div class="lg:px-6">
+        <h3 class="text-[16px] font-bold text-white">Contact</h3>
+        <ul class="mt-3.5 space-y-3 text-[13px] leading-5 text-white/70">
+          <li class="flex gap-2.5">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="mt-0.5 h-4 w-4 shrink-0 text-lime"
+            >
+              <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>
+              5th Floor, 7/ka, Pisciculture Housing, Ring Road, Shyamoli,
+              Dhaka-1207
+            </span>
+          </li>
+          <li>
+            <a
+              href="mailto:info@skylil.com"
+              class="flex items-center gap-2.5 transition-colors hover:text-lime"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-4 w-4 shrink-0 text-lime"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              info@skylil.com
+            </a>
+          </li>
+        </ul>
+        <a
+          href="/contact"
+          class="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-lime hover:underline"
+        >
+          Contact Us
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-3.5 w-3.5"
+          >
+            <path d="M7 7h10v10" />
+            <path d="M7 17 17 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </Container>
+
+  <div
+    aria-hidden="true"
+    class="pointer-events-none relative select-none pb-2 sm:pb-4"
+  >
+    <p
+      class="whitespace-nowrap bg-gradient-to-b from-white/[0.12] via-white/[0.05] to-transparent bg-clip-text text-center text-[clamp(64px,14vw,220px)] font-extrabold leading-none tracking-[-0.055em] text-transparent"
+    >
+      Skylil Eco
+    </p>
+  </div>
+
+  <Container class="relative pb-8">
+    <div
+      class="border-t border-white/10 pt-5 text-center text-[13px] text-white/60"
+    >
+      <p>{footer.copyright}</p>
+      <p class="mt-1.5">
+        Powered by{" "}
+        <a
+          href="https://curlware.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-white/80 transition-colors hover:text-lime"
+        >
+          Curlware
+        </a>
+      </p>
+    </div>
+  </Container>
+</footer>

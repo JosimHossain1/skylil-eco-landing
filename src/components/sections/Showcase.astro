@@ -1,0 +1,68 @@
+---
+import { CircleCheckBig } from "lucide-astro";
+import CustomIcon from "@/components/CustomIcon.astro";
+import Badge from "@/components/ui/Badge.astro";
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+import Container from "@/components/ui/Container.astro";
+import { showcaseSection } from "@/lib/content";
+---
+
+<section
+  id="product"
+  aria-labelledby="showcase-title"
+  class="relative isolate overflow-hidden bg-[#012213] lg:aspect-[1920/819] lg:min-h-[600px]"
+>
+  <img
+    src="/images/showcase-bg.webp"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+  />
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[#012213]/70 lg:bg-transparent"></div>
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 -z-10 bg-gradient-to-r from-[#012213]/90 via-[#012213]/45 to-transparent lg:via-[#012213]/25"
+  >
+  </div>
+
+  <Container
+    class="relative flex min-h-[560px] items-center py-20 lg:h-full lg:min-h-0 lg:py-0"
+  >
+    <div class="max-w-[520px] lg:max-w-[min(520px,26vw)]">
+      <Badge
+        class="border-transparent bg-lime px-4 py-1.5 text-[13px] font-semibold normal-case tracking-normal text-forest"
+      >
+        {showcaseSection.badge}
+      </Badge>
+      <h2
+        id="showcase-title"
+        class="mt-5 text-[34px] font-bold leading-[1.06] tracking-[-0.02em] text-lime sm:text-[42px] lg:text-[clamp(28px,2.7vw,46px)]"
+      >
+        {showcaseSection.title}
+        <span class="block text-lime">{showcaseSection.accent}</span>
+      </h2>
+      <p
+        class="mt-4 max-w-[480px] text-[15px] leading-6 text-white/80 lg:text-[15.5px] lg:leading-7"
+      >
+        {showcaseSection.description}
+      </p>
+      <ul class="mt-6 space-y-2.5">
+        {showcaseSection.checklist.map((item) => (
+          <li class="flex items-center gap-2.5 text-[14px] text-white/90 lg:text-[15px]">
+            <CircleCheckBig class="h-5 w-5 shrink-0 text-lime" stroke-width={2} />
+            {item}
+          </li>
+        ))}
+      </ul>
+      <ButtonLink
+        href="#contact"
+        variant="brand"
+        size="nav"
+        class="mt-6 bg-[#c3f96f] text-[#042f25] hover:bg-[#d4fb92]"
+      >
+        Get a live walkthrough
+        <CustomIcon name="arrowRight" class="h-4 w-4" />
+      </ButtonLink>
+    </div>
+  </Container>
+</section>
