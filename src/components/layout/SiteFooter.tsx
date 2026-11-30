@@ -92,9 +92,7 @@ export function SiteFooter() {
               </li>
             </ul>
             <Link
-              href="https://skylil.com/contact"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact"
               className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-lime hover:underline"
             >
               Contact Us
