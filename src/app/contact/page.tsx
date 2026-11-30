@@ -5,6 +5,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Container } from "@/components/ui/Container";
+import { contactSection } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,33 +13,12 @@ export const metadata: Metadata = {
     "Contact Skylil Eco about resort management, bookings and the demo.",
 };
 
-const CONTACT_ITEMS = [
-  {
-    icon: MapPin,
-    title: "Visit us",
-    lines: [
-      "5th Floor, 7/ka, Pisciculture Housing",
-      "Ring Road, Shyamoli, Dhaka-1207",
-    ],
-  },
-  {
-    icon: Mail,
-    title: "Email",
-    lines: ["info@skylil.com"],
-    href: "mailto:info@skylil.com",
-  },
-  {
-    icon: Globe,
-    title: "Website",
-    lines: ["skylil.com"],
-    href: "https://skylil.com",
-  },
-  {
-    icon: Clock,
-    title: "Response time",
-    lines: ["We usually reply within one business day."],
-  },
-] as const;
+const iconMap = {
+  pin: MapPin,
+  mail: Mail,
+  globe: Globe,
+  clock: Clock,
+} as const;
 
 export default function ContactPage() {
   return (
@@ -53,8 +33,8 @@ export default function ContactPage() {
         <section className="bg-[#f7f8ee] py-20 lg:py-24">
           <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div className="space-y-4">
-              {CONTACT_ITEMS.map((item) => {
-                const Icon = item.icon;
+              {contactSection.details.map((item) => {
+                const Icon = iconMap[item.icon];
                 return (
                   <div
                     key={item.title}
@@ -68,7 +48,7 @@ export default function ContactPage() {
                         {item.title}
                       </h2>
                       {item.lines.map((line) =>
-                        "href" in item && item.href ? (
+                        item.href ? (
                           <Link
                             key={line}
                             href={item.href}

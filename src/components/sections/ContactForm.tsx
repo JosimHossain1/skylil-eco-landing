@@ -18,39 +18,67 @@ export function ContactForm() {
       className="space-y-4"
       onSubmit={(event) => {
         event.preventDefault();
+        event.currentTarget.reset();
         setSent(true);
       }}
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="space-y-1.5 text-[13px] font-semibold text-[#08231b]">
           Name
-          <input required placeholder="Your name" className={inputClass} />
+          <input
+            name="name"
+            required
+            autoComplete="name"
+            placeholder="Your name"
+            className={inputClass}
+            onChange={() => setSent(false)}
+          />
         </label>
         <label className="space-y-1.5 text-[13px] font-semibold text-[#08231b]">
           Email
           <input
             type="email"
+            name="email"
             required
+            autoComplete="email"
             placeholder="you@example.com"
             className={inputClass}
+            onChange={() => setSent(false)}
+          />
+        </label>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="space-y-1.5 text-[13px] font-semibold text-[#08231b]">
+          Resort / property
+          <input
+            name="property"
+            autoComplete="organization"
+            placeholder="Your resort name"
+            className={inputClass}
+            onChange={() => setSent(false)}
+          />
+        </label>
+        <label className="space-y-1.5 text-[13px] font-semibold text-[#08231b]">
+          Phone
+          <input
+            type="tel"
+            name="phone"
+            autoComplete="tel"
+            placeholder="+880 1XXX-XXXXXX"
+            className={inputClass}
+            onChange={() => setSent(false)}
           />
         </label>
       </div>
       <label className="block space-y-1.5 text-[13px] font-semibold text-[#08231b]">
-        Phone
-        <input
-          type="tel"
-          placeholder="+880 1XXX-XXXXXX"
-          className={inputClass}
-        />
-      </label>
-      <label className="block space-y-1.5 text-[13px] font-semibold text-[#08231b]">
         Message
         <textarea
+          name="message"
           required
           rows={5}
           placeholder="Tell us about your resort and what you need."
           className={inputClass}
+          onChange={() => setSent(false)}
         />
       </label>
       <Button
@@ -62,11 +90,13 @@ export function ContactForm() {
         Send message
         <Send className="h-4 w-4" />
       </Button>
-      {sent && (
-        <p role="status" className="text-[13px] font-medium text-[#2f6b1f]">
-          Thanks! Your message has been received. We&apos;ll reply soon.
-        </p>
-      )}
+      <p aria-live="polite" className="min-h-5">
+        {sent && (
+          <span className="text-[13px] font-medium text-[#2f6b1f]">
+            Thanks! Your message has been received. We&apos;ll reply soon.
+          </span>
+        )}
+      </p>
     </form>
   );
 }

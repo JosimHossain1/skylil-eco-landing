@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { CircleCheckBig } from "lucide-react";
+import { ArrowRightIcon } from "@/components/icons";
 import { Badge } from "@/components/ui/Badge";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/Container";
 
 export type ShowcaseProps = {
@@ -70,6 +72,15 @@ export function Showcase({ content }: ShowcaseProps) {
               </li>
             ))}
           </ul>
+          <ButtonLink
+            href="#contact"
+            variant="brand"
+            size="nav"
+            className="mt-6 bg-[#c3f96f] text-[#042f25] hover:bg-[#d4fb92]"
+          >
+            Get a live walkthrough
+            <ArrowRightIcon className="h-4 w-4" />
+          </ButtonLink>
         </div>
       </Container>
     </section>

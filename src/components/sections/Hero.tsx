@@ -1,10 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import {
-  ArrowRightIcon,
-  BedIcon,
-  PlayIcon,
-} from "@/components/icons";
+import { ArrowRightIcon, BedIcon, PlayIcon } from "@/components/icons";
 import type { ButtonVariant } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/Container";
@@ -26,23 +22,16 @@ export type HeroFeature = {
 export type HeroProps = {
   badge?: string;
   title: string;
-  /** Accent line rendered in lime under the main title. */
   titleAccent?: string;
   subtitle?: string;
   primaryAction?: HeroAction;
   secondaryAction?: HeroAction;
-  /** Custom secondary action (e.g. a dialog trigger) replacing secondaryAction. */
-  secondarySlot?: ReactNode;
   features?: HeroFeature[];
-  /** Full-bleed background image URL (e.g. "/images/hero.jpg"). */
+  /** Product dashboard preview rendered under the copy. */
+  preview?: ReactNode;
   backgroundImage?: string;
-  overlayClassName?: string;
-  children?: ReactNode;
   className?: string;
 };
-
-const OVERLAY =
-  "linear-gradient(90deg, #012d24 0%, #012d24 40%, rgba(1,45,36,0.92) 56%, rgba(1,45,36,0.4) 76%, rgba(1,45,36,0) 96%)";
 
 function ActionIcon({ icon }: { icon?: HeroAction["icon"] }) {
   if (icon === "arrow") return <ArrowRightIcon className="h-5 w-5" />;
@@ -51,9 +40,8 @@ function ActionIcon({ icon }: { icon?: HeroAction["icon"] }) {
 }
 
 /**
- * Hero section matching the reference design: full-bleed photo with a forest
- * gradient scrim, lime badge/headline accent, dual CTAs, and a three-item
- * feature row. Server component; decorative photo is hidden from AT.
+ * Product-first hero: centered value proposition with a dashboard preview
+ * underneath, so the software (not just the resort) is the first thing seen.
  */
 export function Hero({
   badge,
@@ -62,58 +50,46 @@ export function Hero({
   subtitle,
   primaryAction,
   secondaryAction,
-  secondarySlot,
   features,
+  preview,
   backgroundImage,
-  overlayClassName,
-  children,
   className,
 }: HeroProps) {
   return (
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className={cn(
-        "relative isolate overflow-hidden bg-forest text-white",
-        className,
-      )}
+      className={cn("relative isolate overflow-hidden bg-[#042f25] text-white", className)}
     >
       {backgroundImage && (
-        <>
-          <Image
-            src={backgroundImage}
-            alt=""
-            aria-hidden="true"
-            fill
-            sizes="100vw"
-            loading="eager"
-            fetchPriority="high"
-            className="-z-20 object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className={cn("absolute inset-0 -z-10 bg-forest/90 lg:bg-transparent", overlayClassName)}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 hidden lg:block"
-            style={{ backgroundImage: OVERLAY }}
-          />
-        </>
+        <Image
+          src={backgroundImage}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+          className="-z-20 object-cover opacity-20"
+        />
       )}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-[#042f25]/85 via-[#042f25]/95 to-[#042f25]"
+      />
 
-      <Container className="relative flex min-h-[600px] flex-col justify-center py-14 sm:min-h-[660px] lg:h-[calc(100svh-265px)] lg:min-h-[540px] lg:py-0">
-        <div className="max-w-[920px] lg:pl-[10px]">
+      <Container className="relative py-16 lg:py-20">
+        <div className="mx-auto flex max-w-[900px] flex-col items-center text-center">
           {badge && (
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-5 py-2 text-[16px] font-medium text-white backdrop-blur-sm">
-              <BedIcon className="h-5 w-5 shrink-0 text-lime" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[13px] font-medium text-white backdrop-blur-sm">
+              <BedIcon className="h-4 w-4 text-lime" />
               {badge}
             </span>
           )}
 
           <h1
             id="hero-title"
-            className="mt-6 text-[34px] font-bold leading-[1.2] tracking-[-0.01em] text-white sm:text-[42px] lg:text-[52px]"
+            className="mt-5 text-[36px] font-bold leading-[1.08] tracking-[-0.02em] text-white sm:text-[46px] lg:text-[clamp(34px,3.1vw,58px)]"
           >
             {title}
             {titleAccent && (
@@ -122,13 +98,13 @@ export function Hero({
           </h1>
 
           {subtitle && (
-            <p className="mt-5 max-w-[690px] text-[18px] leading-[1.55] text-white/90 lg:text-[21px]">
+            <p className="mt-4 max-w-[640px] text-[15px] leading-7 text-white/75 lg:text-[17px]">
               {subtitle}
             </p>
           )}
 
-          {(primaryAction || secondaryAction || secondarySlot) && (
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+          {(primaryAction || secondaryAction) && (
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               {primaryAction && (
                 <ButtonLink
                   href={primaryAction.href}
@@ -139,35 +115,38 @@ export function Hero({
                   <ActionIcon icon={primaryAction.icon ?? "arrow"} />
                 </ButtonLink>
               )}
-              {secondarySlot ??
-                (secondaryAction && (
-                  <ButtonLink
-                    href={secondaryAction.href}
-                    variant={secondaryAction.variant ?? "brandOutline"}
-                    size="cta"
-                  >
-                    <ActionIcon icon={secondaryAction.icon ?? "play"} />
-                    {secondaryAction.label}
-                  </ButtonLink>
-                ))}
+              {secondaryAction && (
+                <ButtonLink
+                  href={secondaryAction.href}
+                  variant={secondaryAction.variant ?? "brandOutline"}
+                  size="cta"
+                >
+                  <ActionIcon icon={secondaryAction.icon ?? "play"} />
+                  {secondaryAction.label}
+                </ButtonLink>
+              )}
             </div>
           )}
-
-          {children}
         </div>
 
+        {preview && (
+          <div className="mx-auto mt-12 w-full max-w-[980px]">{preview}</div>
+        )}
+
         {features && features.length > 0 && (
-          <ul className="mt-9 flex flex-wrap items-center gap-y-4">
+          <ul className="mt-10 flex flex-wrap items-center justify-center gap-y-3">
             {features.map((feature, index) => (
               <li
                 key={feature.label}
                 className={cn(
-                  "flex items-center gap-3 pr-7",
-                  index > 0 && "border-l border-white/25 pl-7",
+                  "flex items-center gap-2.5",
+                  index > 0
+                    ? "border-l border-white/20 px-5"
+                    : "pr-5",
                 )}
               >
                 <span className="shrink-0 text-lime">{feature.icon}</span>
-                <span className="whitespace-pre-line text-[17px] font-medium leading-[1.25] text-white">
+                <span className="whitespace-pre-line text-[14px] font-medium leading-[1.25] text-white/90">
                   {feature.label}
                 </span>
               </li>

@@ -15,6 +15,7 @@ import upay from "@/assets/payments/upay.png";
 import visa from "@/assets/payments/visa.png";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import type { BookingFeature } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +56,7 @@ export function EasyBooking({ content }: EasyBookingProps) {
       aria-labelledby="booking-title"
       className="relative isolate flex items-center overflow-hidden bg-[#f7f8ee] py-20 lg:min-h-[660px] lg:py-24"
     >
+      <SectionBackdrop className="object-[center_75%]" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-32 top-10 -z-10 h-80 w-80 rounded-full bg-lime/30 blur-[100px]"

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { cn } from "@/lib/utils";
 
 export type TrustedItem = {
@@ -57,9 +58,13 @@ export function Trusted({ titleLines, items, className }: TrustedProps) {
     <section
       id="trusted"
       aria-labelledby="trusted-title"
-      className={cn("bg-cream", className)}
+      className={cn(
+        "relative isolate overflow-hidden bg-[#f7f8ee]",
+        className,
+      )}
     >
-      <Container className="flex flex-col gap-8 py-8 lg:min-h-[179px] lg:flex-row lg:items-center lg:gap-10 lg:pt-0 lg:pb-[30px]">
+      <SectionBackdrop className="object-[center_45%]" />
+      <Container className="relative flex flex-col gap-8 py-8 lg:min-h-[179px] lg:flex-row lg:items-center lg:gap-10 lg:pt-0 lg:pb-[30px]">
         <div className="flex shrink-0 items-center gap-7 lg:pl-[17px]">
           <span
             aria-hidden="true"

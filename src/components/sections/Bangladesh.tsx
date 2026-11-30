@@ -1,6 +1,7 @@
 import { Headphones, Languages, MapPin, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import type { BangladeshFeature } from "@/lib/content";
 
 const iconMap = {
@@ -26,8 +27,9 @@ export function Bangladesh({ content }: BangladeshProps) {
     <section
       id="bangladesh"
       aria-labelledby="bangladesh-title"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-[#f8fbf1] to-[#e9f2d8] py-20 lg:py-24"
+      className="relative isolate overflow-hidden bg-[#f7f8ee] py-20 lg:py-24"
     >
+      <SectionBackdrop className="object-[center_50%]" />
 
       <Container className="relative grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="max-w-[480px]">

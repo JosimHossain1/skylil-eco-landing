@@ -100,8 +100,19 @@ export function SiteFooter() {
             </Link>
           </div>
         </div>
+      </Container>
 
-        <div className="mt-9 border-t border-white/10 pt-5 text-center text-[13px] text-white/60">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative select-none pb-2 sm:pb-4"
+      >
+        <p className="whitespace-nowrap bg-gradient-to-b from-white/[0.12] via-white/[0.05] to-transparent bg-clip-text text-center text-[clamp(64px,14vw,220px)] font-extrabold leading-none tracking-[-0.055em] text-transparent">
+          Skylil Eco
+        </p>
+      </div>
+
+      <Container className="relative pb-8">
+        <div className="border-t border-white/10 pt-5 text-center text-[13px] text-white/60">
           <p>{footer.copyright}</p>
           <p className="mt-1.5">
             Powered by{" "}

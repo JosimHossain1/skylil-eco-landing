@@ -19,8 +19,8 @@ export const heroContent = {
   titleAccent: "One Smart Management System.",
   subtitle:
     "A complete resort management and online booking solution built for Bangladeshi resorts, hotels, and vacation stays.",
-  primaryAction: { label: "Get Started Today", href: "#get-started" },
-  secondaryAction: { label: "Watch Demo", href: "#demo" },
+  primaryAction: { label: "Get Started Today", href: "#contact" },
+  secondaryAction: { label: "See the Product", href: "#product" },
 } as const;
 
 export const heroFeatures: Feature[] = [
@@ -28,15 +28,6 @@ export const heroFeatures: Feature[] = [
   { icon: "card", label: "Online\nPayments" },
   { icon: "chart", label: "Reports &\nAnalytics" },
 ];
-
-/**
- * Demo video shown by the "Watch Demo" modal. Replace `src` with your real
- * product demo file/URL (this is a clearly-placeholder CC0 sample video).
- */
-export const demoVideo = {
-  src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-  poster: "/images/hero.jpg",
-} as const;
 
 export type FeatureCard = {
   icon: "room" | "booking" | "payments" | "guests" | "analytics" | "website";
@@ -209,14 +200,178 @@ export const finalCta = {
   ] satisfies CtaFeature[],
 } as const;
 
-export const trustedContent = {
-  titleLines: ["Trusted by", "Leading Resorts", "Across Bangladesh"],
+export type Review = {
+  quote: string;
+  initials: string;
+  role: string;
+  location: string;
+  meta: string;
+};
+
+/**
+ * Sample reviews for layout purposes — replace with real customer stories
+ * (with permission) before launch.
+ */
+export const reviewsSection = {
+  badge: "Reviews",
+  title: "Loved by resort teams across Bangladesh",
+  description:
+    "From independent resorts to growing hotel groups, here's what running on Skylil Eco can feel like.",
+  reviews: [
+    {
+      quote:
+        "We replaced spreadsheets and WhatsApp threads with one dashboard. The front desk learned it in a day, and payments are finally simple — bKash, cards, everything in one place.",
+      initials: "RM",
+      role: "Resort Manager",
+      location: "Sylhet",
+      meta: "42 rooms",
+    },
+    {
+      quote:
+        "Guests can check availability and pay online without calling us. Direct bookings have become a real channel for our resort.",
+      initials: "OW",
+      role: "Owner",
+      location: "Cox's Bazar",
+      meta: "18 rooms",
+    },
+    {
+      quote:
+        "Occupancy and revenue are at a glance. I can pull a report before a team meeting in minutes instead of chasing numbers.",
+      initials: "OL",
+      role: "Operations Lead",
+      location: "Gazipur",
+      meta: "60 rooms",
+    },
+    {
+      quote:
+        "Setup was quick, and the team could see bookings, rooms and payments in one place from day one.",
+      initials: "FO",
+      role: "Front Office Lead",
+      location: "Chattogram",
+      meta: "28 rooms",
+    },
+    {
+      quote:
+        "Our own booking website finally looks like our resort. Guests book directly and pay with their preferred method.",
+      initials: "MD",
+      role: "Managing Director",
+      location: "Bandarban",
+      meta: "24 rooms",
+    },
+    {
+      quote:
+        "Support responds in Bangla and understands resort operations. That makes a real difference for our staff.",
+      initials: "GM",
+      role: "General Manager",
+      location: "Dhaka",
+      meta: "75 rooms",
+    },
+  ] satisfies Review[],
 } as const;
 
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+export const faqSection = {
+  badge: "FAQ",
+  title: "Frequently Asked",
+  accent: "Questions",
+  description:
+    "Everything you need to know about setup, payments and running your property on Skylil Eco. Can't find your answer? Our team is one message away.",
+  helpTitle: "Still have questions?",
+  helpDescription:
+    "Talk to our team and we'll walk you through the platform for your property.",
+  helpAction: { label: "Contact us", href: "#contact" },
+  items: [
+    {
+      question: "How long does it take to get started?",
+      answer:
+        "Most properties are up and running within a few days. We help you add rooms, pricing and policies, then publish your booking website — there's no technical setup needed on your side.",
+    },
+    {
+      question: "Do I get my own booking website?",
+      answer:
+        "Yes. Every property gets a branded booking website with real-time availability, secure online payments and direct bookings — so guests can book with you without calling or using third-party platforms.",
+    },
+    {
+      question: "Which payment methods can guests use?",
+      answer:
+        "Guests can pay online with the methods popular in Bangladesh — bKash, Nagad, Rocket, upay, SSLCOMMERZ and card payments — so they can book the way they already pay.",
+    },
+    {
+      question: "Can I manage more than one property?",
+      answer:
+        "Yes. Run a single resort or several locations from the same account, with separate rooms, pricing, staff access and reports for each property.",
+    },
+    {
+      question: "What happens to my existing bookings?",
+      answer:
+        "Keep them. During onboarding we help you set up your current room inventory and upcoming bookings, so you can switch over without losing reservations or double-booking guests.",
+    },
+    {
+      question: "Is support available in Bangla?",
+      answer:
+        "Yes. Our Bangladesh-based team supports you in Bangla and English, from initial setup through day-to-day operations.",
+    },
+  ] satisfies FaqItem[],
+} as const;
+
+export type ContactDetail = {
+  icon: "pin" | "mail" | "globe" | "clock";
+  title: string;
+  lines: readonly string[];
+  href?: string;
+};
+
+export const contactSection = {
+  badge: "Contact",
+  title: "Let's Talk About",
+  accent: "Your Resort",
+  description:
+    "Questions about setup, pricing or the live demo? Tell us about your property and our team will get back to you within one business day.",
+  formTitle: "Send us a message",
+  formDescription:
+    "Tell us a little about your property and we'll show you how Skylil Eco fits.",
+  details: [
+    {
+      icon: "pin",
+      title: "Visit us",
+      lines: [
+        "5th Floor, 7/ka, Pisciculture Housing",
+        "Ring Road, Shyamoli, Dhaka-1207",
+      ],
+    },
+    {
+      icon: "mail",
+      title: "Email",
+      lines: ["info@skylil.com"],
+      href: "mailto:info@skylil.com",
+    },
+    {
+      icon: "globe",
+      title: "Website",
+      lines: ["skylil.com"],
+      href: "https://skylil.com",
+    },
+    {
+      icon: "clock",
+      title: "Response time",
+      lines: ["We usually reply within one business day."],
+    },
+  ] satisfies ContactDetail[],
+} as const;
+
+export const trustedContent = {
+  titleLines: ["Built for every", "kind of stay"],
+} as const;
+
+/** Property types the product is built for. */
 export const partners: Partner[] = [
-  { icon: "mountains", name: "Meghbari", subtitle: "Resort" },
-  { icon: "hills", name: "Hillside", subtitle: "Eco Resort" },
-  { icon: "waves", name: "RiverView", subtitle: "Resort" },
-  { icon: "leaf", name: "GreenLeaf", subtitle: "Resort" },
-  { icon: "house", name: "The Lake House", subtitle: "Retreat" },
+  { icon: "mountains", name: "Resorts", subtitle: "Independent & group" },
+  { icon: "house", name: "Hotels", subtitle: "City & business" },
+  { icon: "leaf", name: "Eco Retreats", subtitle: "Nature stays" },
+  { icon: "waves", name: "Guest Houses", subtitle: "Small properties" },
+  { icon: "hills", name: "Vacation Stays", subtitle: "Holiday rentals" },
 ];

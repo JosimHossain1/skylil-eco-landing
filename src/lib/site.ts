@@ -21,8 +21,8 @@ export const siteConfig = {
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavLink[],
-  requestDemo: { label: "Request a Demo", href: "/#demo" },
-  getStarted: { label: "Get Started", href: "/#demo" },
+  requestDemo: { label: "Request a Demo", href: "/#contact" },
+  getStarted: { label: "Get Started", href: "/#contact" },
   footer: {
     description:
       "A complete resort management and online booking solution for resorts, hotels and vacation stays in Bangladesh.",
@@ -32,7 +32,7 @@ export const siteConfig = {
         links: [
           { label: "Features", href: "/#features" },
           { label: "Pricing", href: "/#pricing" },
-          { label: "Demo", href: "/#demo" },
+          { label: "Demo", href: "/#contact" },
           { label: "Integrations", href: "#" },
         ],
       },
@@ -49,7 +49,7 @@ export const siteConfig = {
         title: "Resources",
         links: [
           { label: "Documentation", href: "#" },
-          { label: "FAQs", href: "#" },
+          { label: "FAQs", href: "/#faq" },
           { label: "Blog", href: "#" },
           { label: "Terms of Service", href: "#" },
         ],
