@@ -28,7 +28,7 @@ export function SiteFooter() {
       <PalmLeaves className="-bottom-10 -right-16 h-80 w-80 rotate-[160deg] text-white/[0.035]" />
 
       <Container className="relative py-10 lg:py-12">
-        <div className="grid gap-10 lg:grid-cols-[1.35fr_0.65fr_0.65fr_0.65fr_1.1fr] lg:gap-0 lg:divide-x lg:divide-white/10">
+        <div className="grid gap-10 lg:grid-cols-[1.35fr_0.65fr_0.65fr_1.1fr] lg:gap-0 lg:divide-x lg:divide-white/10">
           <div className="lg:pr-8">
             <Logo wordmarkClassName="text-[28px]" />
             <p className="mt-2 text-[14px] text-white/85">

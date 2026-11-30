@@ -352,8 +352,8 @@ export const contactSection = {
     {
       icon: "globe",
       title: "Website",
-      lines: ["skylil.com"],
-      href: "https://skylil.com",
+      lines: ["eco.skylil.com"],
+      href: "https://eco.skylil.com",
     },
     {
       icon: "clock",

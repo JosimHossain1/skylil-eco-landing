@@ -45,15 +45,6 @@ export const siteConfig = {
           { label: "Privacy Policy", href: "/privacy-policy" },
         ],
       },
-      {
-        title: "Resources",
-        links: [
-          { label: "Documentation", href: "#" },
-          { label: "FAQs", href: "/#faq" },
-          { label: "Blog", href: "#" },
-          { label: "Terms of Service", href: "#" },
-        ],
-      },
     ],
     copyright: "© 2026 Skylil Eco. All rights reserved.",
   },
